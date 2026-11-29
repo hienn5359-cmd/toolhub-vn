@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GamerHub VN — Kho Tool &amp; Tài Nguyên Miễn Phí Cho Gamer Việt</title>
+  <meta
+    name="description"
+    content="Tổng hợp công cụ tối ưu FPS, check stats, kho mod sạch, phần mềm quay highlight và AI hỗ trợ miễn phí 100% cho game thủ &amp; creator Việt Nam. Không crack, không virus."
+  />
+  <meta property="og:title" content="GamerHub VN — Kho Tool &amp; Tài Nguyên Miễn Phí Cho Gamer Việt" />
+  <meta
+    property="og:description"
+    content="Link sạch chính chủ, hướng dẫn tiếng Việt từng bước, cập nhật hàng tuần bởi AI Agent &amp; kiểm duyệt thủ công."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0F0F23" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#directory">Chuyển đến danh sách công cụ</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Trang chủ GamerHub VN">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+            <path d="M6 12h4"></path>
+            <path d="M8 10v4"></path>
+            <circle cx="15" cy="11" r="1"></circle>
+            <circle cx="17" cy="13" r="1"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>GamerHub</strong><span class="brand-vn">VN</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#featured">Nổi bật</a>
+        <a href="#directory">Kho công cụ</a>
+        <a href="#trust">Cam kết sạch</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="bookmarkFilterBtn"
+          class="btn btn-ghost"
+          aria-pressed="false"
+          title="Xem các công cụ đã lưu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Đã lưu</span>
+          <span class="pill-count" id="savedCount">0</span>
+        </button>
+
+        <button type="button" id="openSuggestBtn" class="btn btn-accent">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="M5 12h14"></path>
+          </svg>
+          <span>Đề xuất tool</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Cập nhật hàng tuần • Link chính chủ &amp; Mã nguồn mở</span>
+        </div>
+
+        <h1>
+          Kho Công Cụ Miễn Phí
+          <span class="text-gradient">Cho Gamer &amp; Creator Việt</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Tổng hợp phần mềm tối ưu FPS, check stats, kho mod sạch, quay highlight nhẹ máy và AI hỗ trợ.
+          Mỗi công cụ đều có hướng dẫn tiếng Việt ngắn gọn — <strong>không crack, không malware, không pop-up rác</strong>.
+        </p>
+
+        <div class="hero-search-wrap">
+          <label class="sr-only" for="searchInput">Tìm kiếm công cụ, tựa game hoặc nhu cầu</label>
+          <div class="search-box">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Tìm tool, tên game (VD: Valorant, OBS, FPS, Minecraft, lọc ồn)..."
+              autocomplete="off"
+            />
+            <kbd class="search-kbd" title="Nhấn phím / để tìm nhanh">/</kbd>
+          </div>
+
+          <div class="quick-tags" aria-label="Từ khóa gợi ý">
+            <span class="quick-label">Gợi ý nhanh:</span>
+            <button type="button" class="chip-tag" data-query="FPS">Tăng FPS</button>
+            <button type="button" class="chip-tag" data-query="Valorant">Valorant</button>
+            <button type="button" class="chip-tag" data-query="OBS">Quay highlight</button>
+            <button type="button" class="chip-tag" data-query="Minecraft">Mod Minecraft</button>
+            <button type="button" class="chip-tag" data-query="lọc">Lọc ồn mic</button>
+          </div>
+        </div>
+
+        <dl class="hero-stats" aria-label="Thống kê kho công cụ">
+          <div class="stat-item">
+            <dt>Công cụ đã kiểm duyệt</dt>
+            <dd id="statTotalTools">0</dd>
+          </div>
+          <div class="stat-item">
+            <dt>Miễn phí / Open-source</dt>
+            <dd id="statFreeRatio">100%</dd>
+          </div>
+          <div class="stat-item">
+            <dt>Cập nhật gần nhất</dt>
+            <dd id="statUpdatedAt">—</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="featured" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Đáng Cài Nhất Cho Máy Gaming</h2>
+            <p>Những công cụ nhẹ, ổn định và được cộng đồng đánh giá cao nhất.</p>
+          </div>
+        </div>
+        <div id="featuredGrid" class="featured-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="directory" class="section directory-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Khám Phá Toàn Bộ Kho Công Cụ</h2>
+            <p id="resultSummary">Đang tải danh sách công cụ...</p>
+          </div>
+
+          <div class="sort-wrap">
+            <label for="sortSelect" class="sr-only">Sắp xếp theo</label>
+            <select id="sortSelect" class="control-select">
+              <option value="featured">Sắp xếp: Nổi bật trước</option>
+              <option value="downloads">Sắp xếp: Lượt tải nhiều nhất</option>
+              <option value="rating">Sắp xếp: Đánh giá cao nhất</option>
+              <option value="newest">Sắp xếp: Mới cập nhật</option>
+              <option value="name">Sắp xếp: Tên A - Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filters-panel">
+          <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Danh mục công cụ"></div>
+
+          <div class="sub-filters">
+            <div class="filter-group" role="group" aria-label="Lọc theo mức giá">
+              <span class="filter-label">Mức giá:</span>
+              <button type="button" class="filter-pill is-active" data-pricing="all">Tất cả</button>
+              <button type="button" class="filter-pill" data-pricing="free">Free 100%</button>
+              <button type="button" class="filter-pill" data-pricing="open-source">Mã nguồn mở</button>
+              <button type="button" class="filter-pill" data-pricing="freemium">Có bản Free</button>
+            </div>
+
+            <div class="filter-group">
+              <label for="platformSelect" class="filter-label">Nền tảng:</label>
+              <select id="platformSelect" class="control-select control-select-sm">
+                <option value="all">Mọi nền tảng</option>
+                <option value="Windows">Windows</option>
+                <option value="Web">Trình duyệt (Web)</option>
+                <option value="macOS">macOS</option>
+                <option value="Linux">Linux</option>
+                <option value="Mobile">Mobile</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="toolsGrid" class="tools-grid" aria-live="polite"></div>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+            <path d="M8 11h6"></path>
+          </svg>
+          <h3>Không tìm thấy công cụ phù hợp</h3>
+          <p>Thử xóa bớt bộ lọc hoặc đổi từ khóa khác (VD: FPS, Mod, Stream, Tracker).</p>
+          <button type="button" id="resetFiltersBtn" class="btn btn-primary">Đặt lại tất cả bộ lọc</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust" class="section trust-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Chuẩn 3 Không Tại GamerHub VN</h2>
+            <p>Giải quyết nỗi lo lớn nhất khi tìm phần mềm gaming trên mạng tại Việt Nam.</p>
+          </div>
+        </div>
+
+        <div class="trust-grid">
+          <article class="trust-card">
+            <div class="trust-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3>1. Không Crack — Chỉ Link Chính Chủ</h3>
+            <p>Mọi công cụ đều trỏ thẳng về trang chủ nhà phát triển, GitHub hoặc nền tảng web gốc. Tuyệt đối không đăng file bẻ khóa hay tool gian lận.</p>
+          </article>
+
+          <article class="trust-card">
+            <div class="trust-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+            </div>
+            <h3>2. Không Link Rút Gọn Vòng Vèo</h3>
+            <p>Không chèn link vượt quảng cáo 5–10 bước gây ức chế. Bấm là đi thẳng tới công cụ, tiết kiệm thời gian cho anh em vào trận.</p>
+          </article>
+
+          <article class="trust-card">
+            <div class="trust-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+              </svg>
+            </div>
+            <h3>3. Có Hướng Dẫn Thực Chiến Tiếng Việt</h3>
+            <p>AI Agent tổng hợp cập nhật mới hàng tuần từ cộng đồng quốc tế, sau đó được kiểm duyệt và viết hướng dẫn cài đặt dễ hiểu nhất.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>GamerHub VN</strong>
+        <p>Kho công cụ &amp; tài nguyên miễn phí dành cho game thủ và nhà sáng tạo nội dung Việt Nam.</p>
+      </div>
+      <div class="footer-meta">
+        <p>Minh bạch: Một số liên kết phần mềm/dịch vụ có thể là link giới thiệu (Affiliate) giúp duy trì web miễn phí 100% mà không làm tăng chi phí của bạn.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Chi Tiết Công Cụ -->
+  <div id="toolModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges" id="modalBadges"></div>
+          <h2 id="modalTitle">Tên công cụ</h2>
+          <p id="modalTagline" class="modal-tagline"></p>
+        </div>
+        <button type="button" id="closeToolModalBtn" class="icon-btn" aria-label="Đóng hộp thoại">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-section">
+          <h3>Phù hợp cho</h3>
+          <div id="modalTags" class="use-tags"></div>
+        </div>
+
+        <div class="modal-section">
+          <h3>Hướng dẫn</h3>
+          <ol id="modalGuideSteps" class="guide-steps"></ol>
+        </div>
+
+        <div class="pros-cons-grid">
+          <div class="pros-box">
+            <h3>Điểm mạnh</h3>
+            <ul id="modalPros"></ul>
+          </div>
+          <div class="cons-box">
+            <h3>Lưu ý / Hạn chế</h3>
+            <ul id="modalCons"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="copyShareBtn" class="btn btn-ghost">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+          </svg>
+          <span>Sao chép link chia sẻ</span>
+        </button>
+        <a id="modalVisitLink" class="btn btn-accent" href="#" target="_blank" rel="noopener noreferrer">
+          <span>Mở trang chính thức</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" x2="21" y1="14" y2="3"></line>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Đề Xuất Tool -->
+  <div id="suggestModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="suggestTitle" hidden>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="suggestTitle">Đề xuất công cụ mới</h2>
+          <p class="modal-tagline">Biết tool nào hay, nhẹ, sạch? Gửi để Agent kiểm tra và thêm vào kho.</p>
+        </div>
+        <button type="button" id="closeSuggestModalBtn" class="icon-btn" aria-label="Đóng hộp thoại đề xuất">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="suggestForm" class="suggest-form">
+        <div class="form-field">
+          <label for="suggestName">Tên công cụ *</label>
+          <input id="suggestName" type="text" required placeholder="VD: Lossless Scaling hoặc CapCut Web" />
+        </div>
+        <div class="form-field">
+          <label for="suggestUrl">Link chính thức *</label>
+          <input id="suggestUrl" type="url" required placeholder="https://..." />
+        </div>
+        <div class="form-field">
+          <label for="suggestNote">Dùng để làm gì? (ngắn gọn)</label>
+          <textarea id="suggestNote" rows="3" placeholder="VD: Tăng FPS cho game khóa 60fps, rất nhẹ máy..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Tạo mẫu đề xuất &amp; Sao chép</button>
+        </div>
+        <p id="suggestFeedback" class="form-feedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/tools-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

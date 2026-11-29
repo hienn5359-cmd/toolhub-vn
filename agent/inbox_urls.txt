@@ -1,0 +1,4 @@
+# Dán thêm các công cụ bạn bắt gặp trong tuần vào đây (mỗi dòng 1 link: URL | Ghi chú ngắn)
+# Ví dụ:
+# https://losslessscaling.com/ | Phần mềm nhân khung hình cho game khóa FPS
+# https://github.com/LizardByte/Sunshine | Stream game từ PC sang điện thoại/TV độ trễ thấp

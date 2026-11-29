@@ -1,0 +1,46 @@
+name: Weekly GamerHub VN Agent
+
+on:
+  schedule:
+    # Chạy 09:00 sáng Chủ Nhật hàng tuần (giờ Việt Nam UTC+7 = 02:00 UTC)
+    - cron: "0 2 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  curate-weekly:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install optional Gemini SDK
+        run: pip install -r requirements.txt
+
+      - name: Run GamerHub VN curation agent
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m agent.run_weekly
+
+      - name: Create Pull Request for human review
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore(agent): weekly tool candidates & social drafts"
+          title: "Cập nhật GamerHub VN hàng tuần (cần duyệt)"
+          body: |
+            Agent đã quét nguồn tin mới, lọc an toàn và tạo bản nháp tại:
+            - `data/pending_tools.json`
+            - `drafts/social_drafts.md`
+
+            Kiểm tra nhanh 15 phút (xóa mục không ưng hoặc điền `affiliate_url`), sau đó chạy `python -m agent.merge_tools` hoặc gộp trực tiếp và Merge PR.
+          branch: agent/weekly-update
+          delete-branch: true
