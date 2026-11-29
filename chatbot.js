@@ -6,6 +6,16 @@
 
   const INTENT_SYNONYMS = [
     {
+      triggers: ["giao vien", "thoi khoa bieu", "tkb", "ra de", "bai tap", "lop hoc", "cham diem", "giang day"],
+      keywords: ["fet", "quizizz", "kahoot", "classroom", "gamma", "napkin", "canva", "geogebra", "phet"],
+      category: "office-study",
+    },
+    {
+      triggers: ["hoc sinh", "giai toan", "giai bai", "viet van", "hinh hoc", "thi nghiem", "vat ly", "hoa hoc"],
+      keywords: ["geogebra", "wolframalpha", "phet", "claude", "chatgpt", "notebooklm", "anki", "grammarly"],
+      category: "office-study",
+    },
+    {
       triggers: ["pdf", "nen file", "ghep file", "tach file", "chuyen word", "doc pdf", "hop dong"],
       keywords: ["pdf", "pdf24", "ilovepdf", "stirling", "ocr", "ghep", "nen"],
       category: "office-study",

@@ -42,6 +42,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#problems">Theo vấn đề</a>
         <a href="#featured">Nổi bật</a>
         <a href="#directory">Kho công cụ</a>
         <a href="#compare">So sánh</a>
@@ -140,6 +141,20 @@
             <dd id="statUpdatedAt">—</dd>
           </div>
         </dl>
+      </div>
+    </section>
+
+    <section id="problems" class="section problems-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Tìm Theo Lĩnh Vực &amp; Vấn Đề Cụ Thể</h2>
+            <p>Chọn lĩnh vực của bạn để xem từng vấn đề thường gặp và các công cụ giải quyết đúng việc đó.</p>
+          </div>
+        </div>
+
+        <div id="domainTabs" class="domain-tabs" role="tablist" aria-label="Chọn lĩnh vực"></div>
+        <div id="problemList" class="problem-list" aria-live="polite"></div>
       </div>
     </section>
 
@@ -452,7 +467,7 @@
         </span>
         <div>
           <strong>Trợ lý AI ToolHub</strong>
-          <p>Tìm nhanh trong kho 135+ công cụ sạch</p>
+          <p>Tìm nhanh trong kho 142+ công cụ sạch</p>
         </div>
       </div>
       <button type="button" id="closeChatBtn" class="icon-btn icon-btn-sm" aria-label="Thu gọn trợ lý AI">
@@ -466,10 +481,10 @@
     <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
 
     <div class="chat-suggestions" id="chatSuggestions" aria-label="Câu hỏi gợi ý">
+      <button type="button" class="chat-suggest-chip" data-prompt="Giáo viên cần xếp thời khóa biểu và ra đề tự động">Giáo viên: xếp TKB &amp; ra đề</button>
+      <button type="button" class="chat-suggest-chip" data-prompt="Học sinh cần giải toán và luyện viết văn">Học sinh: giải toán &amp; viết văn</button>
       <button type="button" class="chat-suggest-chip" data-prompt="So sánh PDF24 và iLovePDF">So sánh PDF24 vs iLovePDF</button>
-      <button type="button" class="chat-suggest-chip" data-prompt="Nén và ghép file PDF miễn phí">Nén &amp; ghép PDF</button>
       <button type="button" class="chat-suggest-chip" data-prompt="Làm slide thuyết trình bằng AI">Làm slide AI</button>
-      <button type="button" class="chat-suggest-chip" data-prompt="Tách nền ảnh làm thumbnail không cần cài app">Tách nền ảnh</button>
       <button type="button" class="chat-suggest-chip" data-prompt="Gửi file từ điện thoại sang máy tính qua Wi-Fi">Gửi file điện thoại - PC</button>
     </div>
 

@@ -5062,6 +5062,601 @@
       "affiliate_url": "",
       "verified_clean": true,
       "added_at": "2026-11-29"
+    },
+    {
+      "id": "geogebra",
+      "name": "GeoGebra",
+      "category": "office-study",
+      "pricing": "free",
+      "pricing_label": "Free 100%",
+      "platforms": [
+        "Web",
+        "Windows",
+        "macOS",
+        "Mobile"
+      ],
+      "tagline": "Vẽ đồ thị hàm số, hình học không gian 3D và giải phương trình trực quan miễn phí cho học sinh & giáo viên.",
+      "games_or_use": [
+        "Học sinh giải Toán",
+        "Giáo viên minh họa bài giảng",
+        "Hình học 2D/3D"
+      ],
+      "url": "https://www.geogebra.org/",
+      "rating": 4.9,
+      "downloads": 1600000,
+      "featured": false,
+      "guide_steps": [
+        "Mở geogebra.org/calculator (chạy ngay trên web hoặc app điện thoại).",
+        "Nhập phương trình hàm số (VD: y = x^2 - 4x + 3) hoặc chọn công cụ dựng hình.",
+        "Xuất ảnh đồ thị sắc nét chèn vào bài giảng PowerPoint hoặc bài tập."
+      ],
+      "pros": [
+        "Miễn phí hoàn toàn không quảng cáo",
+        "Trực quan hóa hình học không gian và đồ thị rất dễ hiểu",
+        "Có kho bài giảng mẫu cộng đồng"
+      ],
+      "cons": [
+        "Phần dựng hình 3D nâng cao cần làm quen thanh công cụ khoảng 10 phút"
+      ],
+      "affiliate_url": "",
+      "verified_clean": true,
+      "added_at": "2026-11-29"
+    },
+    {
+      "id": "wolframalpha",
+      "name": "Wolfram|Alpha",
+      "category": "office-study",
+      "pricing": "freemium",
+      "pricing_label": "Có bản Free",
+      "platforms": [
+        "Web",
+        "Mobile"
+      ],
+      "tagline": "Động cơ tính toán tri thức giúp giải phương trình, tích phân, hóa học và kiểm tra kết quả bài tập chính xác.",
+      "games_or_use": [
+        "Giải Toán cao cấp/THPT",
+        "Tính toán Vật lý/Hóa học",
+        "Kiểm tra đáp án"
+      ],
+      "url": "https://www.wolframalpha.com/",
+      "rating": 4.8,
+      "downloads": 1300000,
+      "featured": false,
+      "guide_steps": [
+        "Truy cập wolframalpha.com.",
+        "Nhập biểu thức toán học cần giải (VD: solve x^2 - 5x + 6 = 0 hoặc integrate sin(x) dx).",
+        "Xem kết quả chính xác, đồ thị và các dạng biến đổi tương đương bên dưới."
+      ],
+      "pros": [
+        "Tính toán toán học chính xác tuyệt đối, không bịa số như chatbot thường",
+        "Giải được từ đại số đến vi tích phân, ma trận",
+        "Dùng ngay trên trình duyệt"
+      ],
+      "cons": [
+        "Xem chi tiết toàn bộ từng bước giải (Step-by-step) dài yêu cầu gói Pro"
+      ],
+      "affiliate_url": "",
+      "verified_clean": true,
+      "added_at": "2026-11-29"
+    },
+    {
+      "id": "phet",
+      "name": "PhET Simulations",
+      "category": "office-study",
+      "pricing": "free",
+      "pricing_label": "Free 100%",
+      "platforms": [
+        "Web"
+      ],
+      "tagline": "Kho thí nghiệm ảo tương tác môn Vật lý, Hóa học, Toán và Sinh học miễn phí của Đại học Colorado.",
+      "games_or_use": [
+        "Giáo viên minh họa thí nghiệm",
+        "Học sinh tự thực hành Lý/Hóa",
+        "Học trực quan STEM"
+      ],
+      "url": "https://phet.colorado.edu/",
+      "rating": 4.9,
+      "downloads": 1150000,
+      "featured": false,
+      "guide_steps": [
+        "Vào phet.colorado.edu và đổi ngôn ngữ sang Tiếng Việt ở cuối trang (hỗ trợ rất nhiều bài).",
+        "Chọn môn học (Vật lý, Hóa học, Toán học, Khoa học Trái đất) và cấp học.",
+        "Bấm chạy mô phỏng trực tiếp trên trình duyệt — kéo thả mạch điện, con lắc hoặc phản ứng hóa học ngay trên lớp."
+      ],
+      "pros": [
+        "Miễn phí 100%, không cần cài đặt",
+        "Đã dịch sang tiếng Việt nhiều bài thí nghiệm",
+        "Giúp học sinh hiểu bản chất hiện tượng rất nhanh"
+      ],
+      "cons": [
+        "Chủ yếu phục vụ các môn khoa học tự nhiên & toán"
+      ],
+      "affiliate_url": "",
+      "verified_clean": true,
+      "added_at": "2026-11-29"
+    },
+    {
+      "id": "quizizz",
+      "name": "Quizizz",
+      "category": "office-study",
+      "pricing": "freemium",
+      "pricing_label": "Có bản Free",
+      "platforms": [
+        "Web",
+        "Mobile"
+      ],
+      "tagline": "Giáo viên tạo bài tập trắc nghiệm, tự chấm điểm và có AI hỗ trợ sinh câu hỏi từ file PDF/chủ đề.",
+      "games_or_use": [
+        "Giáo viên ra bài tập tự động",
+        "Kiểm tra nhanh đầu giờ",
+        "Học sinh tự luyện trắc nghiệm"
+      ],
+      "url": "https://quizizz.com/",
+      "rating": 4.8,
+      "downloads": 1480000,
+      "featured": false,
+      "guide_steps": [
+        "Đăng nhập quizizz.com với vai trò Teacher (Giáo viên).",
+        "Bấm Create > Quiz rồi tải lên file tài liệu/PDF hoặc nhập chủ đề để AI gợi ý bộ câu hỏi trắc nghiệm.",
+        "Chia sẻ mã phòng để học sinh làm trên điện thoại/máy tính — hệ thống tự chấm điểm và xuất bảng Excel."
+      ],
+      "pros": [
+        "Tiết kiệm rất nhiều thời gian ra đề và chấm bài",
+        "Có kho câu hỏi tiếng Việt phong phú do giáo viên chia sẻ",
+        "Học sinh làm bài rất hào hứng"
+      ],
+      "cons": [
+        "Một số dạng câu hỏi nâng cao và báo cáo dài hạn thuộc gói School/Super"
+      ],
+      "affiliate_url": "",
+      "verified_clean": true,
+      "added_at": "2026-11-29"
+    },
+    {
+      "id": "kahoot",
+      "name": "Kahoot!",
+      "category": "office-study",
+      "pricing": "freemium",
+      "pricing_label": "Có bản Free",
+      "platforms": [
+        "Web",
+        "Mobile"
+      ],
+      "tagline": "Tổ chức trò chơi đố vui trắc nghiệm trực tiếp trên màn chiếu lớp học giúp ôn bài sôi nổi.",
+      "games_or_use": [
+        "Hoạt động ôn bài trên lớp",
+        "Giáo viên tạo mini-game",
+        "Sinh hoạt câu lạc bộ"
+      ],
+      "url": "https://kahoot.com/",
+      "rating": 4.7,
+      "downloads": 1680000,
+      "featured": false,
+      "guide_steps": [
+        "Tạo tài khoản miễn phí trên kahoot.com.",
+        "Tạo bộ câu hỏi trắc nghiệm ngắn (10–15 câu) kèm hình ảnh minh họa.",
+        "Chiếu mã PIN lên màn hình lớp học để học sinh tham gia trả lời tính điểm theo tốc độ."
+      ],
+      "pros": [
+        "Không khí lớp học cực kỳ sôi động",
+        "Học sinh không cần tạo tài khoản vẫn nhập mã PIN chơi được",
+        "Xuất bảng xếp hạng tự động"
+      ],
+      "cons": [
+        "Gói Free giới hạn số người chơi đồng thời trong một phòng (khoảng 10–40 tùy loại tài khoản giáo dục)"
+      ],
+      "affiliate_url": "",
+      "verified_clean": true,
+      "added_at": "2026-11-29"
+    },
+    {
+      "id": "google-classroom",
+      "name": "Google Classroom",
+      "category": "office-study",
+      "pricing": "free",
+      "pricing_label": "Free 100%",
+      "platforms": [
+        "Web",
+        "Mobile"
+      ],
+      "tagline": "Quản lý lớp học, giao bài tập về nhà, thu bài, nhắc hạn nộp và chấm điểm miễn phí bằng tài khoản Google.",
+      "games_or_use": [
+        "Giáo viên giao & chấm bài",
+        "Lưu trữ tài liệu môn học",
+        "Quản lý lớp học online"
+      ],
+      "url": "https://classroom.google.com/",
+      "rating": 4.8,
+      "downloads": 2100000,
+      "featured": false,
+      "guide_steps": [
+        "Mở classroom.google.com và bấm dấu '+' chọn Tạo lớp học.",
+        "Gửi mã lớp cho học sinh tham gia và đăng bài giảng vào mục Bài tập trên lớp.",
+        "Đặt hạn nộp (Deadline) và dùng Google Forms gắn kèm nếu muốn trắc nghiệm tự chấm điểm."
+      ],
+      "pros": [
+        "Miễn phí hoàn toàn bằng Gmail, không giới hạn số bài",
+        "Tự động sắp xếp file nộp của học sinh vào Google Drive gọn gàng",
+        "Học sinh nhận thông báo hạn nộp trên điện thoại"
+      ],
+      "cons": [
+        "Cần học sinh có tài khoản Google để vào lớp"
+      ],
+      "affiliate_url": "",
+      "verified_clean": true,
+      "added_at": "2026-11-29"
+    },
+    {
+      "id": "fet-timetable",
+      "name": "FET Timetabling",
+      "category": "office-study",
+      "pricing": "open-source",
+      "pricing_label": "Mã nguồn mở",
+      "platforms": [
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "tagline": "Phần mềm mã nguồn mở chuyên xếp thời khóa biểu tự động cho trường học, giáo viên — tránh trùng tiết và tối ưu phòng học.",
+      "games_or_use": [
+        "Xếp thời khóa biểu trường học",
+        "Phân lịch giảng dạy giáo viên",
+        "Tránh trùng tiết/phòng học"
+      ],
+      "url": "https://lalescu.ro/liviu/fet/",
+      "rating": 4.8,
+      "downloads": 290000,
+      "featured": false,
+      "guide_steps": [
+        "Tải miễn phí FET từ lalescu.ro/liviu/fet/ (hỗ trợ giao diện Tiếng Việt).",
+        "Nhập danh sách giáo viên, lớp học, môn học, số tiết/tuần và các ràng buộc (VD: giáo viên A nghỉ sáng thứ 2).",
+        "Bấm Generate — thuật toán tự động tính toán và xuất thời khóa biểu hoàn chỉnh ra HTML/Excel."
+      ],
+      "pros": [
+        "Hoàn toàn miễn phí mã nguồn mở, không giới hạn số lớp/giáo viên",
+        "Có sẵn ngôn ngữ Tiếng Việt",
+        "Xử lý được hàng trăm ràng buộc trùng giờ phức tạp chỉ trong vài giây"
+      ],
+      "cons": [
+        "Giao diện nhiều bảng nhập liệu, người dùng mới cần xem qua ví dụ mẫu lần đầu"
+      ],
+      "affiliate_url": "",
+      "verified_clean": true,
+      "added_at": "2026-11-29"
+    }
+  ],
+  "problem_domains": [
+    {
+      "id": "school-education",
+      "name": "Trường học & Học tập",
+      "audience": "Học sinh, Sinh viên & Giáo viên",
+      "description": "Giải bài tập, luyện viết văn/ngoại ngữ, ra đề tự động và xếp thời khóa biểu.",
+      "problems": [
+        {
+          "id": "student-math-science",
+          "title": "Học sinh: Giải Toán, vẽ đồ thị & làm thí nghiệm Lý/Hóa trực quan",
+          "description": "Cần kiểm tra đáp án từng bước, vẽ hình học 3D hoặc mô phỏng thí nghiệm khi không có phòng lab.",
+          "tool_ids": [
+            "geogebra",
+            "wolframalpha",
+            "phet",
+            "chatgpt",
+            "gemini-web"
+          ]
+        },
+        {
+          "id": "student-essay-study",
+          "title": "Học sinh / Sinh viên: Viết văn, sửa ngữ pháp, học từ vựng & làm khóa luận",
+          "description": "Thiếu công cụ gợi ý dàn ý viết văn tự nhiên, nhớ từ vựng lâu và tự trích dẫn tài liệu.",
+          "tool_ids": [
+            "claude",
+            "notebooklm",
+            "anki",
+            "grammarly",
+            "deepl",
+            "zotero"
+          ]
+        },
+        {
+          "id": "teacher-auto-quiz",
+          "title": "Giáo viên: Ra đề trắc nghiệm, giao bài tập & chấm điểm tự động",
+          "description": "Tốn nhiều giờ soạn câu hỏi, chấm bài thủ công và muốn lớp học tương tác hào hứng hơn.",
+          "tool_ids": [
+            "quizizz",
+            "kahoot",
+            "google-classroom",
+            "chatgpt",
+            "gemini-web"
+          ]
+        },
+        {
+          "id": "teacher-schedule-slides",
+          "title": "Giáo viên: Xếp thời khóa biểu tự động, làm slide & vẽ sơ đồ bài giảng",
+          "description": "Xếp lịch dạy bằng tay dễ trùng tiết hoặc mất cả buổi tối để căn chỉnh PowerPoint.",
+          "tool_ids": [
+            "fet-timetable",
+            "gamma",
+            "napkin-ai",
+            "canva",
+            "excalidraw"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "office-work",
+      "name": "Văn phòng & Kinh doanh",
+      "audience": "Nhân viên văn phòng, Kế toán, Nhân sự & Quản lý",
+      "description": "Xử lý PDF, soạn báo cáo/slide nhanh, ghi biên bản họp và dịch tài liệu.",
+      "problems": [
+        {
+          "id": "office-pdf",
+          "title": "Xử lý PDF: Gộp, tách, nén nhẹ gửi email & chuyển sang Word miễn phí",
+          "description": "Nhiều web bắt nâng cấp Pro hoặc gắn watermark khi đang cần nộp hồ sơ gấp.",
+          "tool_ids": [
+            "pdf24-tools",
+            "ilovepdf",
+            "stirling-pdf"
+          ]
+        },
+        {
+          "id": "office-docs-slides",
+          "title": "Soạn Word/Excel miễn phí, làm slide báo cáo & sơ đồ quy trình",
+          "description": "Không muốn cài bộ Office lậu hoặc cần tạo slide/sơ đồ đẹp trong vài phút.",
+          "tool_ids": [
+            "libreoffice",
+            "gamma",
+            "napkin-ai",
+            "draw-io",
+            "notion"
+          ]
+        },
+        {
+          "id": "office-meeting-notes",
+          "title": "Họp hành: Chép lời thành văn bản, lưu ghi chú & chia việc cho team",
+          "description": "Cần tóm tắt cuộc họp dài, theo dõi deadline nhóm và lưu tài liệu không thất lạc.",
+          "tool_ids": [
+            "vibe-transcribe",
+            "openai-whisper",
+            "descript",
+            "trello",
+            "obsidian"
+          ]
+        },
+        {
+          "id": "office-email-research",
+          "title": "Viết email tiếng Anh, dịch hợp đồng & tra cứu số liệu có nguồn",
+          "description": "Cần câu chữ tự nhiên, đúng ngữ pháp và kiểm chứng được nguồn thông tin.",
+          "tool_ids": [
+            "deepl",
+            "grammarly",
+            "perplexity",
+            "claude",
+            "chatgpt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design-creator",
+      "name": "Thiết kế, Ảnh & Sáng tạo nội dung",
+      "audience": "Designer, TikToker, YouTuber & Người bán hàng online",
+      "description": "Làm thumbnail, tách nền ảnh, dựng video không logo, lọc ồn mic và tạo giọng AI.",
+      "problems": [
+        {
+          "id": "creator-image-thumb",
+          "title": "Tách nền sản phẩm/nhân vật, làm nét ảnh mờ & thiết kế thumbnail/banner",
+          "description": "Cần ảnh đẹp đăng bài/thumbnail mà không muốn cài phần mềm nặng hay bẻ khóa.",
+          "tool_ids": [
+            "canva",
+            "photopea",
+            "remove-bg",
+            "upscayl",
+            "figma"
+          ]
+        },
+        {
+          "id": "creator-video-shorts",
+          "title": "Dựng video không watermark, cắt clip dọc TikTok/Shorts & tạo phụ đề",
+          "description": "Edit video dài trên máy yếu hoặc cắt nhanh highlight thành clip dọc.",
+          "tool_ids": [
+            "capcut",
+            "davinci-resolve",
+            "opus-clip",
+            "losslesscut",
+            "shotcut",
+            "kdenlive"
+          ]
+        },
+        {
+          "id": "creator-stream-audio",
+          "title": "Quay màn hình, dùng điện thoại làm webcam & lọc sạch tiếng ồn micro",
+          "description": "Mic bị lọt tiếng quạt/xe cộ hoặc thiếu webcam khi dạy học, họp và livestream.",
+          "tool_ids": [
+            "obs-studio",
+            "vdo-ninja",
+            "nvidia-broadcast",
+            "krisp",
+            "discord-krisp-guide",
+            "steelseries-gg-sonar"
+          ]
+        },
+        {
+          "id": "creator-voice-music",
+          "title": "Tạo giọng lồng tiếng AI tiếng Việt, nhạc nền không bản quyền & SFX",
+          "description": "Muốn làm video không cần tự thu âm hay lo bị đánh gậy bản quyền âm thanh.",
+          "tool_ids": [
+            "clipchamp",
+            "elevenlabs",
+            "suno",
+            "udio",
+            "freesound",
+            "ideogram",
+            "leonardo-ai"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-automation",
+      "name": "Lập trình, Web & Tự động hóa",
+      "audience": "Lập trình viên, Sinh viên IT & Người làm Automation",
+      "description": "Soạn code, test API, đưa web lên mạng 0đ và tự động hóa quy trình.",
+      "problems": [
+        {
+          "id": "dev-coding-api",
+          "title": "Viết code mượt, lưu trữ Git & test API nhẹ máy không cần đăng nhập ép buộc",
+          "description": "Cần bộ công cụ dev chuẩn mực, nhẹ và tiện thao tác hàng ngày.",
+          "tool_ids": [
+            "vs-code",
+            "github",
+            "hoppscotch",
+            "microsoft-powertoys"
+          ]
+        },
+        {
+          "id": "dev-free-hosting",
+          "title": "Đưa website lên mạng miễn phí 0đ & dựng Backend/UI nhanh",
+          "description": "Làm đồ án, portfolio hoặc landing page kiếm tiền mà không tốn tiền thuê server.",
+          "tool_ids": [
+            "cloudflare-pages",
+            "vercel",
+            "supabase",
+            "tailwind-css",
+            "tabler-icons"
+          ]
+        },
+        {
+          "id": "dev-workflow-ai",
+          "title": "Tự động hóa công việc lặp lại & tích hợp AI vào quy trình",
+          "description": "Muốn nối Telegram, Gmail, Google Sheets, AI chạy tự động mà không tốn phí Zapier.",
+          "tool_ids": [
+            "n8n",
+            "google-ai-studio",
+            "sharex"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pc-security",
+      "name": "Máy tính, Tốc độ & Bảo mật",
+      "audience": "Mọi người dùng Windows, macOS, Laptop & Điện thoại",
+      "description": "Gửi file không dây, dọn ổ C đầy, kiểm tra phần cứng và bảo vệ mật khẩu.",
+      "problems": [
+        {
+          "id": "pc-transfer-search",
+          "title": "Gửi ảnh/video nét nguyên bản từ điện thoại sang PC & tìm file thất lạc",
+          "description": "Gửi qua app chat hay bị nén mờ hoặc tìm file trên Windows quá chậm.",
+          "tool_ids": [
+            "localsend",
+            "everything-search",
+            "7-zip"
+          ]
+        },
+        {
+          "id": "pc-cleanup-health",
+          "title": "Ổ C báo đỏ đầy dung lượng, máy chậm & cần kiểm tra sức khỏe SSD",
+          "description": "Không biết thư mục nào đang chiếm hàng chục GB rác hoặc SSD sắp hỏng.",
+          "tool_ids": [
+            "windirstat",
+            "bleachbit",
+            "crystaldiskinfo",
+            "ddu",
+            "process-lasso"
+          ]
+        },
+        {
+          "id": "pc-hardware-temp",
+          "title": "Kiểm tra máy cũ khi mua, đo nhiệt độ nóng & chỉnh tốc độ quạt êm hơn",
+          "description": "Laptop/PC kêu to, nóng ran hoặc cần soi thông số CPU/VGA thật trước khi mua.",
+          "tool_ids": [
+            "hwinfo64",
+            "cpu-z",
+            "gpu-z",
+            "fan-control",
+            "latencymon",
+            "openrgb"
+          ]
+        },
+        {
+          "id": "pc-privacy-remote",
+          "title": "Hay quên mật khẩu, sợ lộ tài khoản & cần điều khiển PC từ xa",
+          "description": "Dùng chung 1 mật khẩu cho mọi web rất nguy hiểm hoặc muốn truy cập máy nhà từ xa.",
+          "tool_ids": [
+            "bitwarden",
+            "keepassxc",
+            "proton-vpn",
+            "sunshine",
+            "moonlight",
+            "parsec"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gaming-hub",
+      "name": "Game thủ, Mod & Giải trí",
+      "audience": "Game thủ PC, Mobile & Cộng đồng Modder",
+      "description": "Soi stats leo rank, săn deal game bản quyền, tối ưu FPS và tải mod sạch.",
+      "problems": [
+        {
+          "id": "game-rank-meta",
+          "title": "Soi lịch sử đấu, cập nhật meta bản vá mới & phân tích lỗi để leo rank",
+          "description": "Muốn biết tướng/đội hình nào đang mạnh ở server VN và soi điểm yếu bản thân.",
+          "tool_ids": [
+            "op-gg",
+            "u-gg",
+            "porofessor",
+            "tracker-gg",
+            "metatft",
+            "tactics-tools",
+            "leetify",
+            "liquipedia"
+          ]
+        },
+        {
+          "id": "game-deals-fixes",
+          "title": "Săn game bản quyền miễn phí/giảm sâu & sửa lỗi game cũ trên Win 11",
+          "description": "Tránh mua hớ giá game trên Steam hoặc game mua về bị lỗi crash/không chạy.",
+          "tool_ids": [
+            "steamdb",
+            "gg-deals",
+            "isthereanydeal",
+            "howlongtobeat",
+            "pcgamingwiki",
+            "protondb"
+          ]
+        },
+        {
+          "id": "game-fps-library",
+          "title": "Gom nhiều launcher vào 1 chỗ, đo FPS & cắt nhanh pha highlight đẹp",
+          "description": "Quay cả trận bị nặng máy hoặc phải mở 4–5 launcher Steam/Epic cùng lúc.",
+          "tool_ids": [
+            "playnite",
+            "heroic-games-launcher",
+            "msi-afterburner",
+            "borderless-gaming",
+            "capframex",
+            "medal-tv"
+          ]
+        },
+        {
+          "id": "game-mods-indie",
+          "title": "Cài mod Minecraft/RPG sạch không virus & tìm game indie miễn phí hay",
+          "description": "Sợ tải nhầm file mod dính mã độc hoặc muốn tìm game nhẹ giải trí cùng bạn.",
+          "tool_ids": [
+            "modrinth",
+            "curseforge",
+            "nexus-mods",
+            "mod-organizer-2",
+            "thunderstore",
+            "prismlauncher",
+            "reshade",
+            "itch-io"
+          ]
+        }
+      ]
     }
   ]
 }

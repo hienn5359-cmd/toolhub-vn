@@ -29,6 +29,7 @@
     savedIds: new Set(loadSavedIds()),
     compareIds: [],
     activePresetId: COMPARE_PRESETS[0].id,
+    activeDomainId: "school-education",
     activeToolId: null,
   };
 
@@ -37,6 +38,8 @@
     statTotalTools: document.getElementById("statTotalTools"),
     statFreeRatio: document.getElementById("statFreeRatio"),
     statUpdatedAt: document.getElementById("statUpdatedAt"),
+    domainTabs: document.getElementById("domainTabs"),
+    problemList: document.getElementById("problemList"),
     featuredGrid: document.getElementById("featuredGrid"),
     categoryTabs: document.getElementById("categoryTabs"),
     platformSelect: document.getElementById("platformSelect"),
@@ -521,7 +524,20 @@
       const removeCompareBtn = e.target.closest("[data-remove-compare]");
       if (removeCompareBtn) {
         toggleCompare(removeCompareBtn.dataset.removeCompare);
+        return;
       }
+      const compareGroupBtn = e.target.closest("[data-compare-group]");
+      if (compareGroupBtn) {
+        const ids = (compareGroupBtn.dataset.compareGroup || "").split(",").filter(Boolean);
+        openCompareModal(ids.slice(0, MAX_COMPARE));
+      }
+    });
+
+    els.domainTabs?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-domain-id]");
+      if (!btn) return;
+      state.activeDomainId = btn.dataset.domainId || state.activeDomainId;
+      renderProblemsSection();
     });
 
     els.comparePresets?.addEventListener("click", (e) => {
@@ -774,10 +790,87 @@
     document.getElementById("directory")?.scrollIntoView({ behavior: "smooth" });
   }
 
+  function renderProblemsSection() {
+    if (!els.domainTabs || !els.problemList) return;
+    const domains = state.data?.problem_domains || [];
+    if (domains.length === 0) return;
+
+    if (!domains.some((d) => d.id === state.activeDomainId)) {
+      state.activeDomainId = domains[0].id;
+    }
+
+    els.domainTabs.innerHTML = domains
+      .map((dom) => {
+        const active = dom.id === state.activeDomainId;
+        return `
+          <button
+            type="button"
+            class="domain-tab ${active ? "is-active" : ""}"
+            role="tab"
+            aria-selected="${active ? "true" : "false"}"
+            data-domain-id="${escapeHtml(dom.id)}"
+          >
+            <strong>${escapeHtml(dom.name)}</strong>
+            <span>${escapeHtml(dom.audience || "")}</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    const activeDomain = domains.find((d) => d.id === state.activeDomainId) || domains[0];
+    els.problemList.innerHTML = (activeDomain.problems || [])
+      .map((prob) => {
+        const tools = getToolsByIds(prob.tool_ids);
+        const compareAttr = tools
+          .slice(0, MAX_COMPARE)
+          .map((t) => t.id)
+          .join(",");
+        return `
+          <article class="problem-block">
+            <div class="problem-block-head">
+              <div>
+                <h3>${escapeHtml(prob.title)}</h3>
+                <p>${escapeHtml(prob.description || "")}</p>
+              </div>
+              ${
+                tools.length >= 2
+                  ? `<button type="button" class="btn btn-ghost" data-compare-group="${escapeHtml(compareAttr)}">So sánh nhóm này</button>`
+                  : ""
+              }
+            </div>
+            <div class="problem-tools-grid">
+              ${tools
+                .map((t) => {
+                  const outUrl = getOutboundUrl(t);
+                  return `
+                    <div class="problem-tool-mini">
+                      <div>
+                        <div class="problem-tool-top">
+                          <strong>${escapeHtml(t.name)}</strong>
+                          <span class="badge badge-${escapeHtml(t.pricing || "free")}">${escapeHtml(t.pricing_label || "Free")}</span>
+                        </div>
+                        <p>${escapeHtml(t.tagline)}</p>
+                      </div>
+                      <div class="chat-tool-actions">
+                        <button type="button" class="chat-mini-btn" data-detail-id="${escapeHtml(t.id)}">Hướng dẫn</button>
+                        <a class="chat-mini-btn chat-mini-btn-primary" href="${escapeHtml(outUrl)}" target="_blank" rel="noopener noreferrer">Mở ngay</a>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
   async function init() {
     try {
       state.data = await loadData();
       updateHeaderStats();
+      renderProblemsSection();
       renderCategoryTabs();
       renderFeatured();
       renderDirectory();
