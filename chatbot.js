@@ -368,5 +368,12 @@
     });
   }
 
+  window.ToolHubChat = {
+    findMatches(queryText) {
+      const tools = window.ToolHubApp?.getData()?.tools || [];
+      return scoreToolsForQuery(queryText, tools);
+    },
+  };
+
   bindChatEvents();
 })();

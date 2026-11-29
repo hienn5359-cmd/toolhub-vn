@@ -21,7 +21,7 @@
     href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261130-2" />
 </head>
 <body>
   <a class="skip-link" href="#directory">Chuyển đến danh sách công cụ</a>
@@ -60,6 +60,18 @@
           </svg>
           <span>Đã lưu</span>
           <span class="pill-count" id="savedCount">0</span>
+        </button>
+
+        <button
+          type="button"
+          id="openProblemReqBtn"
+          class="btn btn-primary"
+          title="Bạn đưa vấn đề — Tôi kiếm tool giải quyết cho bạn"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+          </svg>
+          <span>Đưa vấn đề</span>
         </button>
 
         <button type="button" id="openSuggestBtn" class="btn btn-accent">
@@ -401,6 +413,53 @@
     </div>
   </div>
 
+  <!-- Modal Bạn Đưa Vấn Đề — Tôi Tìm Tool Cho Bạn -->
+  <div id="problemReqModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="problemReqTitle" hidden>
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="problemReqTitle">Bạn đưa vấn đề — Tôi tìm tool cho bạn</h2>
+          <p class="modal-tagline">Mô tả việc bạn đang gặp khó. Hệ thống sẽ lọc tool có sẵn ngay, nếu chưa có tụi mình sẽ kiếm và cập nhật lên web!</p>
+        </div>
+        <button type="button" id="closeProblemReqBtn" class="icon-btn" aria-label="Đóng hộp thoại đưa vấn đề">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <form id="problemReqForm" class="suggest-form">
+        <div class="form-field">
+          <label for="reqAudience">Bạn thuộc nhóm nào?</label>
+          <select id="reqAudience" class="control-select control-select-sm">
+            <option value="Học sinh / Sinh viên">Học sinh / Sinh viên</option>
+            <option value="Giáo viên">Giáo viên</option>
+            <option value="Văn phòng / Kinh doanh">Văn phòng / Kinh doanh</option>
+            <option value="Designer / Sáng tạo nội dung">Designer / Sáng tạo nội dung</option>
+            <option value="Lập trình viên">Lập trình viên</option>
+            <option value="Game thủ">Game thủ</option>
+            <option value="Khác">Khác</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="reqProblemText">Mô tả vấn đề bạn đang gặp *</label>
+          <textarea
+            id="reqProblemText"
+            rows="3"
+            required
+            placeholder="VD: Mình là giáo viên cần công cụ xếp thời khóa biểu tự động, hoặc học sinh cần web giải toán/viết văn..."
+          ></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Tìm tool / Gửi vấn đề</button>
+        </div>
+      </form>
+
+      <div id="problemReqResult" class="req-result" hidden></div>
+    </div>
+  </div>
+
   <!-- Modal Đề Xuất Tool -->
   <div id="suggestModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="suggestTitle" hidden>
     <div class="modal-card modal-card-sm">
@@ -538,8 +597,8 @@
     </form>
   </section>
 
-  <script src="data/tools-data.js"></script>
-  <script src="app.js"></script>
-  <script src="chatbot.js"></script>
+  <script src="data/tools-data.js?v=20261130-2"></script>
+  <script src="app.js?v=20261130-2"></script>
+  <script src="chatbot.js?v=20261130-2"></script>
 </body>
 </html>

@@ -39,6 +39,7 @@
     activePresetId: COMPARE_PRESETS[0].id,
     domain: "all",
     problem: "all",
+    filtersOpen: false,
     activeToolId: null,
   };
 
@@ -93,6 +94,11 @@
     modalVisitLink: document.getElementById("modalVisitLink"),
     copyShareBtn: document.getElementById("copyShareBtn"),
     closeToolModalBtn: document.getElementById("closeToolModalBtn"),
+    openProblemReqBtn: document.getElementById("openProblemReqBtn"),
+    problemReqModal: document.getElementById("problemReqModal"),
+    closeProblemReqBtn: document.getElementById("closeProblemReqBtn"),
+    problemReqForm: document.getElementById("problemReqForm"),
+    problemReqResult: document.getElementById("problemReqResult"),
     openSuggestBtn: document.getElementById("openSuggestBtn"),
     suggestModal: document.getElementById("suggestModal"),
     closeSuggestModalBtn: document.getElementById("closeSuggestModalBtn"),
@@ -508,10 +514,10 @@
     });
 
     els.toggleFiltersBtn?.addEventListener("click", () => {
-      const willOpen = els.filtersDrawer.hidden;
-      els.filtersDrawer.hidden = !willOpen;
-      els.toggleFiltersBtn.setAttribute("aria-expanded", String(willOpen));
-      els.toggleFiltersBtn.setAttribute("aria-pressed", String(willOpen));
+      state.filtersOpen = !state.filtersOpen;
+      els.filtersDrawer.hidden = !state.filtersOpen;
+      els.toggleFiltersBtn.setAttribute("aria-expanded", String(state.filtersOpen));
+      els.toggleFiltersBtn.setAttribute("aria-pressed", String(state.filtersOpen));
     });
 
     els.drawerResetBtn?.addEventListener("click", resetAllFilters);
@@ -671,6 +677,72 @@
       }
     });
 
+    els.openProblemReqBtn?.addEventListener("click", () => {
+      if (els.problemReqResult) els.problemReqResult.hidden = true;
+      els.problemReqModal.hidden = false;
+      document.getElementById("reqProblemText")?.focus();
+    });
+
+    els.closeProblemReqBtn?.addEventListener("click", () => {
+      els.problemReqModal.hidden = true;
+    });
+
+    els.problemReqModal?.addEventListener("click", (e) => {
+      if (e.target === els.problemReqModal) els.problemReqModal.hidden = true;
+    });
+
+    els.problemReqForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const audience = document.getElementById("reqAudience")?.value.trim() || "Người dùng";
+      const problemText = document.getElementById("reqProblemText")?.value.trim() || "";
+      if (!problemText) return;
+
+      const found = window.ToolHubChat?.findMatches(`${audience} ${problemText}`)?.matches?.slice(0, 3) || [];
+      const issueTitle = encodeURIComponent(`[Tìm tool] ${audience}: ${problemText.slice(0, 70)}`);
+      const issueBody = encodeURIComponent(`**Đối tượng:** ${audience}\n**Vấn đề cần giải quyết:**\n${problemText}\n\n*(Gửi từ ToolHub VN)*`);
+      const issueUrl = `https://github.com/hienn5359-cmd/toolhub-vn/issues/new?title=${issueTitle}&body=${issueBody}`;
+
+      const copyText = `[Yêu cầu tìm tool - ToolHub VN]\nĐối tượng: ${audience}\nVấn đề: ${problemText}`;
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(copyText);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+
+      const cardsHtml = found.length
+        ? `<p class="req-result-note">Có sẵn ${found.length} công cụ trên web có thể giải quyết ngay:</p>
+           <div class="chat-tool-list">
+             ${found
+               .map(
+                 (t) => `
+               <div class="chat-tool-card">
+                 <div class="chat-tool-head">
+                   <strong>${escapeHtml(t.name)}</strong>
+                   <span class="badge badge-${escapeHtml(t.pricing || "free")}">${escapeHtml(t.pricing_label || "Free")}</span>
+                 </div>
+                 <p class="chat-tool-desc">${escapeHtml(t.tagline)}</p>
+                 <div class="chat-tool-actions">
+                   <button type="button" class="chat-mini-btn" data-detail-id="${escapeHtml(t.id)}">Hướng dẫn</button>
+                   <a class="chat-mini-btn chat-mini-btn-primary" href="${escapeHtml(getOutboundUrl(t))}" target="_blank" rel="noopener noreferrer">Mở ngay</a>
+                 </div>
+               </div>`
+               )
+               .join("")}
+           </div>`
+        : `<p class="req-result-note">Chưa thấy công cụ khớp hoàn toàn trong kho hiện tại.</p>`;
+
+      els.problemReqResult.innerHTML = `
+        ${cardsHtml}
+        <p class="chat-tool-desc">${copied ? "Đã sao chép nội dung vấn đề của bạn! " : ""}Nếu chưa ưng ý, bấm gửi trực tiếp để tụi mình tìm tool sạch và thêm vào web:</p>
+        <div class="chat-tool-actions">
+          <a class="btn btn-accent" href="${escapeHtml(issueUrl)}" target="_blank" rel="noopener noreferrer">Gửi vấn đề lên GitHub Issues</a>
+        </div>
+      `;
+      els.problemReqResult.hidden = false;
+    });
+
     els.openSuggestBtn.addEventListener("click", openSuggestModal);
     els.closeSuggestModalBtn.addEventListener("click", closeSuggestModal);
     els.suggestModal.addEventListener("click", (e) => {
@@ -696,6 +768,7 @@
       if (e.key === "Escape") {
         if (!els.toolModal.hidden) closeToolModal();
         if (!els.suggestModal.hidden) closeSuggestModal();
+        if (els.problemReqModal && !els.problemReqModal.hidden) els.problemReqModal.hidden = true;
         if (els.compareModal && !els.compareModal.hidden) closeCompareModal();
       } else if (
         e.key === "/" &&
@@ -951,6 +1024,7 @@
   }
 
   async function init() {
+    bindEvents();
     try {
       state.data = await loadData();
       updateHeaderStats();
@@ -960,7 +1034,6 @@
       renderDirectory();
       renderCompareSection();
       renderCompareTray();
-      bindEvents();
 
       window.ToolHubApp = {
         openToolModal,
