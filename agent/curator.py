@@ -88,15 +88,16 @@ def _build_prompt(candidates: list[CandidateItem], existing_names: list[str]) ->
         for c in candidates[:20]
     ]
     return (
-        "Bạn là biên tập viên kỹ thuật cho GamerHub VN — trang tổng hợp công cụ và tài nguyên "
-        "MIỄN PHÍ, AN TOÀN (không crack, không cheat, không malware) cho game thủ Việt Nam.\n\n"
+        "Bạn là biên tập viên kỹ thuật cho ToolHub VN — trang tổng hợp công cụ và tài nguyên "
+        "MIỄN PHÍ, AN TOÀN (không bẻ khóa, không cheat, không malware) cho mọi đối tượng tại Việt Nam "
+        "(học sinh, sinh viên, dân văn phòng, designer, lập trình viên, sáng tạo nội dung và game thủ).\n\n"
         "Nhiệm vụ 1: Từ danh sách ứng viên bên dưới, chọn tối đa 5 công cụ/tài nguyên THỰC SỰ HỮU ÍCH, "
         "có bản miễn phí hoặc mã nguồn mở, không trùng với các công cụ đã có sẵn: "
         f"{', '.join(existing_names[:40])}.\n"
-        "Mỗi công cụ viết tiếng Việt tự nhiên, đúng ngôn ngữ gamer, có đúng 3 bước hướng dẫn ngắn gọn.\n\n"
+        "Mỗi công cụ viết tiếng Việt tự nhiên, dễ hiểu, có 3 bước hướng dẫn ngắn gọn.\n\n"
         "Nhiệm vụ 2: Viết sẵn bộ nội dung kéo traffic tuần này (dựa trên các tool vừa chọn hoặc top tool của kho):\n"
         "- 1 bài Facebook Group chia sẻ hữu ích (không văn mẫu AI, để chỗ [LINK_WEB] ở cuối).\n"
-        "- 2 kịch bản TikTok/Shorts 30-40 giây (Hook 3s đánh đúng nỗi đau lag/mic/quay clip, Body 25s demo công cụ, CTA 5s).\n"
+        "- 2 kịch bản TikTok/Shorts 30-40 giây (Hook 3s đánh đúng nỗi đau thực tế, Body 25s demo công cụ, CTA 5s).\n"
         "- 1 đoạn tin ngắn gọn cho Discord.\n\n"
         "Danh sách ứng viên thu thập tuần này:\n"
         + "\n".join(candidate_lines)
@@ -168,7 +169,7 @@ def _demo_curation() -> dict[str, Any]:
             {
                 "id": "discord-krisp-guide",
                 "name": "Equalizer APO + RNNoise",
-                "category": "stream-highlight",
+                "category": "design-media",
                 "pricing": "open-source",
                 "platforms": ["Windows"],
                 "tagline": "Lọc tiếng quạt và phím cơ siêu nhẹ cho mọi mic USB/3.5mm mà không cần card RTX.",
@@ -186,7 +187,7 @@ def _demo_curation() -> dict[str, Any]:
             {
                 "id": "borderless-gaming",
                 "name": "Borderless Gaming",
-                "category": "fps-system",
+                "category": "gaming-entertainment",
                 "pricing": "open-source",
                 "platforms": ["Windows"],
                 "tagline": "Ép mọi game cũ hoặc game không hỗ trợ sang chế độ toàn màn hình không viền để Alt-Tab mượt.",
@@ -239,9 +240,9 @@ def sanitize_tool(raw: dict[str, Any], today_str: str) -> dict[str, Any] | None:
     if not name or not url or not is_safe_candidate(name, tagline, url):
         return None
 
-    category = raw.get("category", "fps-system")
+    category = raw.get("category", "ai-assistant")
     if category not in VALID_CATEGORIES:
-        category = "fps-system"
+        category = "ai-assistant"
 
     pricing = raw.get("pricing", "free")
     if pricing not in PRICING_LABELS:

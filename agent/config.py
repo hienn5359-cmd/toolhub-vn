@@ -1,4 +1,4 @@
-"""Central configuration for GamerHub VN agent pipeline."""
+"""Central configuration for ToolHub VN agent pipeline."""
 
 from pathlib import Path
 
@@ -16,11 +16,12 @@ INBOX_URLS_PATH = Path(__file__).resolve().parent / "inbox_urls.txt"
 DEFAULT_MODEL = "gemini-4-hydrogen"
 
 VALID_CATEGORIES = (
-    "fps-system",
-    "stats-tracker",
-    "mod-resources",
-    "stream-highlight",
-    "ai-gamer",
+    "ai-assistant",
+    "office-study",
+    "design-media",
+    "dev-tech",
+    "pc-utilities",
+    "gaming-entertainment",
 )
 
 PRICING_LABELS = {

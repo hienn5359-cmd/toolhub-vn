@@ -1,10 +1,10 @@
-# GamerHub VN — Kho Tool & Tài Nguyên Miễn Phí Cho Gamer Việt
+# ToolHub VN — Kho Công Cụ Miễn Phí Cho Mọi Người
 
-Hệ thống web tĩnh **0đ hạ tầng** kết hợp **AI Agent (Gemini)** tự động thu thập công cụ gaming sạch, viết hướng dẫn 3 bước bằng tiếng Việt và tạo sẵn bài kéo traffic (Facebook Group, TikTok/Shorts, Discord) mỗi tuần.
+Hệ thống web tĩnh **0đ hạ tầng** tích hợp **Trợ lý AI tìm tool (`chatbot.js`)** và **AI Agent** tổng hợp hơn 130 công cụ sạch, miễn phí/mã nguồn mở cho **Văn phòng, Học tập, Thiết kế, Lập trình, Sáng tạo nội dung & Gaming**.
 
 ## Cấu trúc thư mục
 
-- `index.html`, `styles.css`, `app.js`: Giao diện web tĩnh chuẩn Gaming Dark Neon, hỗ trợ tìm kiếm, lọc danh mục/giá/nền tảng, lưu bookmark (`localStorage`), và modal hướng dẫn chi tiết (`?tool=<id>`).
+- `index.html`, `styles.css`, `app.js`, `chatbot.js`: Giao diện web tĩnh kèm Trợ lý AI tìm công cụ theo nhu cầu tiếng Việt, lưu bookmark (`localStorage`) và modal hướng dẫn (`?tool=<id>`).
 - `data/tools.json`: Nguồn dữ liệu chính (có sẵn 15 công cụ thật).
 - `data/tools-data.js`: Bản đồng bộ JS giúp bạn mở trực tiếp file `index.html` trên máy mà không bị lỗi CORS.
 - `data/pending_tools.json`: Danh sách công cụ mới do Agent đề xuất, chờ bạn duyệt.

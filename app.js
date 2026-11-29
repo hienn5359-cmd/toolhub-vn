@@ -2,6 +2,7 @@
   "use strict";
 
   const STORAGE_KEY = "gamerhub_vn_saved_tools_v1";
+  const PAGE_SIZE = 24;
 
   const state = {
     data: null,
@@ -11,6 +12,7 @@
     sort: "featured",
     query: "",
     onlySaved: false,
+    visibleLimit: PAGE_SIZE,
     savedIds: new Set(loadSavedIds()),
     activeToolId: null,
   };
@@ -25,6 +27,9 @@
     platformSelect: document.getElementById("platformSelect"),
     sortSelect: document.getElementById("sortSelect"),
     toolsGrid: document.getElementById("toolsGrid"),
+    paginationBar: document.getElementById("paginationBar"),
+    loadMoreBtn: document.getElementById("loadMoreBtn"),
+    showAllBtn: document.getElementById("showAllBtn"),
     emptyState: document.getElementById("emptyState"),
     resultSummary: document.getElementById("resultSummary"),
     savedCount: document.getElementById("savedCount"),
@@ -251,7 +256,7 @@
   }
 
   function renderFeatured() {
-    const featured = (state.data.tools || []).filter((t) => t.featured).slice(0, 3);
+    const featured = (state.data.tools || []).filter((t) => t.featured).slice(0, 6);
     els.featuredGrid.innerHTML = featured.map((t) => createToolCardHtml(t, true)).join("");
   }
 
@@ -295,14 +300,23 @@
     const filtered = getFilteredTools();
     const total = (state.data.tools || []).length;
     const savedLabel = state.onlySaved ? " (đang lọc mục đã lưu)" : "";
-    els.resultSummary.textContent = `Hiển thị ${filtered.length} / ${total} công cụ${savedLabel}`;
+    const visibleItems = filtered.slice(0, state.visibleLimit);
+    els.resultSummary.textContent = `Hiển thị ${visibleItems.length} / ${filtered.length} công cụ khớp (tổng kho ${total})${savedLabel}`;
 
     if (filtered.length === 0) {
       els.toolsGrid.innerHTML = "";
       els.emptyState.hidden = false;
+      els.paginationBar.hidden = true;
     } else {
       els.emptyState.hidden = true;
-      els.toolsGrid.innerHTML = filtered.map((t) => createToolCardHtml(t, false)).join("");
+      els.toolsGrid.innerHTML = visibleItems.map((t) => createToolCardHtml(t, false)).join("");
+      const remaining = filtered.length - visibleItems.length;
+      if (remaining > 0) {
+        els.paginationBar.hidden = false;
+        els.loadMoreBtn.textContent = `Xem thêm ${Math.min(PAGE_SIZE, remaining)} công cụ (còn ${remaining})`;
+      } else {
+        els.paginationBar.hidden = true;
+      }
     }
   }
 
@@ -372,6 +386,7 @@
     state.platform = "all";
     state.query = "";
     state.onlySaved = false;
+    state.visibleLimit = PAGE_SIZE;
     els.searchInput.value = "";
     els.platformSelect.value = "all";
     els.bookmarkFilterBtn.setAttribute("aria-pressed", "false");
@@ -385,6 +400,7 @@
   function bindEvents() {
     els.searchInput.addEventListener("input", (e) => {
       state.query = e.target.value;
+      state.visibleLimit = PAGE_SIZE;
       renderDirectory();
     });
 
@@ -393,6 +409,7 @@
         const q = chip.dataset.query || "";
         els.searchInput.value = q;
         state.query = q;
+        state.visibleLimit = PAGE_SIZE;
         renderDirectory();
         document.getElementById("directory")?.scrollIntoView({ behavior: "smooth" });
       });
@@ -402,6 +419,7 @@
       const btn = e.target.closest("[data-category]");
       if (!btn) return;
       state.category = btn.dataset.category || "all";
+      state.visibleLimit = PAGE_SIZE;
       renderCategoryTabs();
       renderDirectory();
     });
@@ -409,6 +427,7 @@
     document.querySelectorAll(".filter-pill").forEach((pill) => {
       pill.addEventListener("click", () => {
         state.pricing = pill.dataset.pricing || "all";
+        state.visibleLimit = PAGE_SIZE;
         document.querySelectorAll(".filter-pill").forEach((el) => {
           el.classList.toggle("is-active", el === pill);
         });
@@ -418,6 +437,7 @@
 
     els.platformSelect.addEventListener("change", (e) => {
       state.platform = e.target.value;
+      state.visibleLimit = PAGE_SIZE;
       renderDirectory();
     });
 
@@ -428,9 +448,20 @@
 
     els.bookmarkFilterBtn.addEventListener("click", () => {
       state.onlySaved = !state.onlySaved;
+      state.visibleLimit = PAGE_SIZE;
       els.bookmarkFilterBtn.setAttribute("aria-pressed", String(state.onlySaved));
       renderDirectory();
       document.getElementById("directory")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    els.loadMoreBtn.addEventListener("click", () => {
+      state.visibleLimit += PAGE_SIZE;
+      renderDirectory();
+    });
+
+    els.showAllBtn.addEventListener("click", () => {
+      state.visibleLimit = Number.MAX_SAFE_INTEGER;
+      renderDirectory();
     });
 
     els.resetFiltersBtn.addEventListener("click", resetAllFilters);
@@ -500,6 +531,18 @@
     });
   }
 
+  function applySearch(queryText, categoryId) {
+    state.query = queryText || "";
+    if (categoryId) {
+      state.category = categoryId;
+      renderCategoryTabs();
+    }
+    state.visibleLimit = PAGE_SIZE;
+    els.searchInput.value = state.query;
+    renderDirectory();
+    document.getElementById("directory")?.scrollIntoView({ behavior: "smooth" });
+  }
+
   async function init() {
     try {
       state.data = await loadData();
@@ -508,6 +551,15 @@
       renderFeatured();
       renderDirectory();
       bindEvents();
+
+      window.ToolHubApp = {
+        openToolModal,
+        applySearch,
+        getData: () => state.data,
+        formatDownloads,
+        getOutboundUrl,
+        getCategoryName,
+      };
 
       const params = new URLSearchParams(window.location.search);
       const initialTool = params.get("tool");

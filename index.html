@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GamerHub VN — Kho Tool &amp; Tài Nguyên Miễn Phí Cho Gamer Việt</title>
+  <title>ToolHub VN — Kho Công Cụ Miễn Phí Cho Mọi Người</title>
   <meta
     name="description"
-    content="Tổng hợp công cụ tối ưu FPS, check stats, kho mod sạch, phần mềm quay highlight và AI hỗ trợ miễn phí 100% cho game thủ &amp; creator Việt Nam. Không crack, không virus."
+    content="Tổng hợp hơn 130 công cụ miễn phí &amp; mã nguồn mở cho văn phòng, học tập, thiết kế, lập trình, sáng tạo nội dung và gaming tại Việt Nam. Không crack, không virus."
   />
-  <meta property="og:title" content="GamerHub VN — Kho Tool &amp; Tài Nguyên Miễn Phí Cho Gamer Việt" />
+  <meta property="og:title" content="ToolHub VN — Kho Công Cụ Miễn Phí Cho Mọi Người" />
   <meta
     property="og:description"
-    content="Link sạch chính chủ, hướng dẫn tiếng Việt từng bước, cập nhật hàng tuần bởi AI Agent &amp; kiểm duyệt thủ công."
+    content="Tìm công cụ nhanh bằng Trợ lý AI ngay trên web. Link sạch chính chủ, hướng dẫn tiếng Việt ngắn gọn."
   />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0F0F23" />
@@ -28,18 +28,16 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Trang chủ GamerHub VN">
+      <a class="brand" href="#top" aria-label="Trang chủ ToolHub VN">
         <span class="brand-mark" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="6" width="20" height="12" rx="4"></rect>
-            <path d="M6 12h4"></path>
-            <path d="M8 10v4"></path>
-            <circle cx="15" cy="11" r="1"></circle>
-            <circle cx="17" cy="13" r="1"></circle>
+            <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
+            <path d="m2 17 10 5 10-5"></path>
+            <path d="m2 12 10 5 10-5"></path>
           </svg>
         </span>
         <span class="brand-text">
-          <strong>GamerHub</strong><span class="brand-vn">VN</span>
+          <strong>ToolHub</strong><span class="brand-vn">VN</span>
         </span>
       </a>
 
@@ -81,21 +79,21 @@
       <div class="container hero-content">
         <div class="hero-badge">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>Cập nhật hàng tuần • Link chính chủ &amp; Mã nguồn mở</span>
+          <span>Cập nhật hàng tuần • Dành cho Mọi Người • Link chính chủ</span>
         </div>
 
         <h1>
           Kho Công Cụ Miễn Phí
-          <span class="text-gradient">Cho Gamer &amp; Creator Việt</span>
+          <span class="text-gradient">Cho Mọi Nhu Cầu Công Việc &amp; Giải Trí</span>
         </h1>
 
         <p class="hero-subtitle">
-          Tổng hợp phần mềm tối ưu FPS, check stats, kho mod sạch, quay highlight nhẹ máy và AI hỗ trợ.
-          Mỗi công cụ đều có hướng dẫn tiếng Việt ngắn gọn — <strong>không crack, không malware, không pop-up rác</strong>.
+          Từ <strong>Văn phòng, Học tập, Thiết kế, Lập trình, Sáng tạo nội dung</strong> đến <strong>Gaming</strong> —
+          mỗi công cụ đều có hướng dẫn tiếng Việt, <strong>không crack, không malware, không pop-up rác</strong>.
         </p>
 
         <div class="hero-search-wrap">
-          <label class="sr-only" for="searchInput">Tìm kiếm công cụ, tựa game hoặc nhu cầu</label>
+          <label class="sr-only" for="searchInput">Tìm kiếm công cụ theo nhu cầu hoặc tên phần mềm</label>
           <div class="search-box">
             <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
@@ -104,19 +102,26 @@
             <input
               id="searchInput"
               type="search"
-              placeholder="Tìm tool, tên game (VD: Valorant, OBS, FPS, Minecraft, lọc ồn)..."
+              placeholder="Tìm tool theo nhu cầu (VD: PDF, làm slide, tách nền, ghi chú, code, FPS)..."
               autocomplete="off"
             />
+            <button type="button" id="heroOpenChatBtn" class="btn-inline-ai" title="Nhờ Trợ lý AI gợi ý theo câu hỏi">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+              </svg>
+              <span>Hỏi AI</span>
+            </button>
             <kbd class="search-kbd" title="Nhấn phím / để tìm nhanh">/</kbd>
           </div>
 
           <div class="quick-tags" aria-label="Từ khóa gợi ý">
             <span class="quick-label">Gợi ý nhanh:</span>
+            <button type="button" class="chip-tag" data-query="PDF">Xử lý PDF</button>
+            <button type="button" class="chip-tag" data-query="slide">Làm Slide AI</button>
+            <button type="button" class="chip-tag" data-query="tách nền">Tách nền ảnh</button>
+            <button type="button" class="chip-tag" data-query="ghi chú">Ghi chú học tập</button>
+            <button type="button" class="chip-tag" data-query="video">Edit Video</button>
             <button type="button" class="chip-tag" data-query="FPS">Tăng FPS</button>
-            <button type="button" class="chip-tag" data-query="Valorant">Valorant</button>
-            <button type="button" class="chip-tag" data-query="OBS">Quay highlight</button>
-            <button type="button" class="chip-tag" data-query="Minecraft">Mod Minecraft</button>
-            <button type="button" class="chip-tag" data-query="lọc">Lọc ồn mic</button>
           </div>
         </div>
 
@@ -141,8 +146,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Đáng Cài Nhất Cho Máy Gaming</h2>
-            <p>Những công cụ nhẹ, ổn định và được cộng đồng đánh giá cao nhất.</p>
+            <h2>Đáng Dùng Nhất Theo Từng Lĩnh Vực</h2>
+            <p>Những công cụ nhẹ, miễn phí hào phóng và được cộng đồng đánh giá cao nhất.</p>
           </div>
         </div>
         <div id="featuredGrid" class="featured-grid" aria-live="polite"></div>
@@ -197,6 +202,11 @@
 
         <div id="toolsGrid" class="tools-grid" aria-live="polite"></div>
 
+        <div id="paginationBar" class="pagination-bar" hidden>
+          <button type="button" id="loadMoreBtn" class="btn btn-primary">Xem thêm</button>
+          <button type="button" id="showAllBtn" class="btn btn-ghost">Hiện tất cả</button>
+        </div>
+
         <div id="emptyState" class="empty-state" hidden>
           <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
@@ -204,7 +214,7 @@
             <path d="M8 11h6"></path>
           </svg>
           <h3>Không tìm thấy công cụ phù hợp</h3>
-          <p>Thử xóa bớt bộ lọc hoặc đổi từ khóa khác (VD: FPS, Mod, Stream, Tracker).</p>
+          <p>Thử xóa bớt bộ lọc, đổi từ khóa hoặc bấm vào Trợ lý AI góc dưới để mô tả nhu cầu của bạn.</p>
           <button type="button" id="resetFiltersBtn" class="btn btn-primary">Đặt lại tất cả bộ lọc</button>
         </div>
       </div>
@@ -214,8 +224,8 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Chuẩn 3 Không Tại GamerHub VN</h2>
-            <p>Giải quyết nỗi lo lớn nhất khi tìm phần mềm gaming trên mạng tại Việt Nam.</p>
+            <h2>Chuẩn 3 Không Tại ToolHub VN</h2>
+            <p>Giải quyết nỗi lo lớn nhất khi tìm phần mềm miễn phí trên mạng tại Việt Nam.</p>
           </div>
         </div>
 
@@ -228,7 +238,7 @@
               </svg>
             </div>
             <h3>1. Không Crack — Chỉ Link Chính Chủ</h3>
-            <p>Mọi công cụ đều trỏ thẳng về trang chủ nhà phát triển, GitHub hoặc nền tảng web gốc. Tuyệt đối không đăng file bẻ khóa hay tool gian lận.</p>
+            <p>Mọi công cụ đều trỏ thẳng về trang chủ nhà phát triển, GitHub hoặc nền tảng web gốc. Tuyệt đối không đăng file bẻ khóa hay phần mềm độc hại.</p>
           </article>
 
           <article class="trust-card">
@@ -238,7 +248,7 @@
               </svg>
             </div>
             <h3>2. Không Link Rút Gọn Vòng Vèo</h3>
-            <p>Không chèn link vượt quảng cáo 5–10 bước gây ức chế. Bấm là đi thẳng tới công cụ, tiết kiệm thời gian cho anh em vào trận.</p>
+            <p>Không chèn link vượt quảng cáo 5–10 bước gây ức chế. Bấm là đi thẳng tới công cụ, tiết kiệm thời gian cho công việc và học tập.</p>
           </article>
 
           <article class="trust-card">
@@ -259,8 +269,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <strong>GamerHub VN</strong>
-        <p>Kho công cụ &amp; tài nguyên miễn phí dành cho game thủ và nhà sáng tạo nội dung Việt Nam.</p>
+        <strong>ToolHub VN</strong>
+        <p>Kho công cụ &amp; tài nguyên miễn phí dành cho học sinh, sinh viên, dân văn phòng, designer, lập trình viên và game thủ Việt Nam.</p>
       </div>
       <div class="footer-meta">
         <p>Minh bạch: Một số liên kết phần mềm/dịch vụ có thể là link giới thiệu (Affiliate) giúp duy trì web miễn phí 100% mà không làm tăng chi phí của bạn.</p>
@@ -367,7 +377,77 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+  <!-- Trợ lý AI tìm công cụ -->
+  <button
+    type="button"
+    id="chatLauncherBtn"
+    class="chat-launcher"
+    aria-expanded="false"
+    aria-controls="chatWidget"
+    aria-label="Mở Trợ lý AI tìm công cụ"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+    </svg>
+    <span>Trợ lý AI tìm tool</span>
+  </button>
+
+  <section
+    id="chatWidget"
+    class="chat-widget"
+    role="dialog"
+    aria-modal="false"
+    aria-label="Trợ lý AI tìm công cụ trên ToolHub VN"
+    hidden
+  >
+    <header class="chat-header">
+      <div class="chat-header-info">
+        <span class="chat-avatar" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+          </svg>
+        </span>
+        <div>
+          <strong>Trợ lý AI ToolHub</strong>
+          <p>Tìm nhanh trong kho 135+ công cụ sạch</p>
+        </div>
+      </div>
+      <button type="button" id="closeChatBtn" class="icon-btn icon-btn-sm" aria-label="Thu gọn trợ lý AI">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </header>
+
+    <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+    <div class="chat-suggestions" id="chatSuggestions" aria-label="Câu hỏi gợi ý">
+      <button type="button" class="chat-suggest-chip" data-prompt="Nén và ghép file PDF miễn phí">Nén &amp; ghép PDF</button>
+      <button type="button" class="chat-suggest-chip" data-prompt="Làm slide thuyết trình bằng AI">Làm slide AI</button>
+      <button type="button" class="chat-suggest-chip" data-prompt="Tách nền ảnh làm thumbnail không cần cài app">Tách nền ảnh</button>
+      <button type="button" class="chat-suggest-chip" data-prompt="Gửi file từ điện thoại sang máy tính qua Wi-Fi">Gửi file điện thoại - PC</button>
+    </div>
+
+    <form id="chatForm" class="chat-form">
+      <label class="sr-only" for="chatInput">Nhập nhu cầu tìm công cụ của bạn</label>
+      <input
+        id="chatInput"
+        type="text"
+        placeholder="Mô tả việc bạn cần làm (VD: tạo phụ đề, dọn ổ C)..."
+        autocomplete="off"
+      />
+      <button type="submit" class="btn btn-primary chat-send-btn" aria-label="Gửi câu hỏi">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m22 2-7 20-4-9-9-4Z"></path>
+          <path d="M22 2 11 13"></path>
+        </svg>
+      </button>
+    </form>
+  </section>
+
   <script src="data/tools-data.js"></script>
   <script src="app.js"></script>
+  <script src="chatbot.js"></script>
 </body>
 </html>
