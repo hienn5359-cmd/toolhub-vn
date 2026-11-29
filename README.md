@@ -1,16 +1,20 @@
 # ToolHub VN — Kho Công Cụ Miễn Phí Cho Mọi Người
 
-Hệ thống web tĩnh **0đ hạ tầng** tích hợp **Trợ lý AI tìm tool (`chatbot.js`)** và **AI Agent** tổng hợp hơn 130 công cụ sạch, miễn phí/mã nguồn mở cho **Văn phòng, Học tập, Thiết kế, Lập trình, Sáng tạo nội dung & Gaming**.
+Hệ thống web tĩnh **0đ hạ tầng** tích hợp **Trợ lý AI tìm tool (`chatbot.js`)**, **Bảng so sánh công cụ**, **Bộ lọc theo Đối tượng & Vấn đề cụ thể**, và **AI Agent** tổng hợp **142+ công cụ sạch** cho **Trường học, Văn phòng, Thiết kế, Lập trình, Máy tính & Gaming**.
+
+- **Web đang chạy tại:** https://hienn5359-cmd.github.io/toolhub-vn/
+- **Nhật ký phát triển chi tiết:** Xem [PROJECT_LOG.md](PROJECT_LOG.md)
 
 ## Cấu trúc thư mục
 
-- `index.html`, `styles.css`, `app.js`, `chatbot.js`: Giao diện web tĩnh kèm Trợ lý AI tìm công cụ theo nhu cầu tiếng Việt, lưu bookmark (`localStorage`) và modal hướng dẫn (`?tool=<id>`).
-- `data/tools.json`: Nguồn dữ liệu chính (có sẵn 15 công cụ thật).
+- `index.html`, `styles.css`, `app.js`, `chatbot.js`: Giao diện web tĩnh kèm Trợ lý AI, Bộ lọc đóng/mở, So sánh công cụ, Đưa vấn đề & Đề xuất tool.
+- `data/tools.json`: Nguồn dữ liệu chính (142 công cụ thật + phân nhóm vấn đề theo đối tượng).
 - `data/tools-data.js`: Bản đồng bộ JS giúp bạn mở trực tiếp file `index.html` trên máy mà không bị lỗi CORS.
 - `data/pending_tools.json`: Danh sách công cụ mới do Agent đề xuất, chờ bạn duyệt.
-- `drafts/social_drafts.md`: Bài đăng Facebook + kịch bản TikTok 30–40s + tin Discord do Agent viết sẵn.
+- `drafts/social_drafts.md`: Bài đăng Facebook + kịch bản TikTok 30–40s + tin Discord viết sẵn.
 - `agent/`: Pipeline Python (`sources.py`, `curator.py`, `merge_tools.py`, `run_weekly.py`).
-- `.github/workflows/weekly-agent.yml`: Tự động chạy mỗi sáng Chủ Nhật trên GitHub Actions (miễn phí).
+- `.agents/`: Rule & Skill cục bộ để cập nhật 0đ trực tiếp trong Antigravity.
+- `PROJECT_LOG.md`: Nhật ký toàn bộ tiến độ, quyết định và roadmap của dự án.
 
 ## 1. Xem web ngay trên máy
 
