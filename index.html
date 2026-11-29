@@ -44,7 +44,6 @@
       <nav class="main-nav" aria-label="Điều hướng chính">
         <a href="#featured">Nổi bật</a>
         <a href="#directory">Kho công cụ</a>
-        <a href="#compare">So sánh</a>
         <a href="#trust">Cam kết sạch</a>
       </nav>
 
@@ -178,19 +177,9 @@
         <div class="filters-panel">
           <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Danh mục công cụ"></div>
 
-          <div class="problem-filter-row">
-            <div class="problem-filter-field">
-              <label for="domainSelect" class="filter-label">Lĩnh vực:</label>
-              <select id="domainSelect" class="control-select control-select-sm">
-                <option value="all">Tất cả lĩnh vực</option>
-              </select>
-            </div>
-            <div class="problem-filter-field problem-filter-field-wide">
-              <label for="problemSelect" class="filter-label">Vấn đề cần giải quyết:</label>
-              <select id="problemSelect" class="control-select control-select-sm">
-                <option value="all">Tất cả vấn đề</option>
-              </select>
-            </div>
+          <div id="problemFilterBar" class="problem-filter-bar" hidden>
+            <span class="filter-label">Vấn đề cụ thể:</span>
+            <div id="problemPills" class="problem-pills" role="group" aria-label="Lọc theo vấn đề cụ thể"></div>
           </div>
 
           <div class="sub-filters">
@@ -247,12 +236,12 @@
       </div>
     </section>
 
-    <section id="compare" class="section compare-section">
+    <section id="compare" class="section compare-section" hidden>
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>So Sánh Nhanh Công Cụ Cùng Chức Năng</h2>
-            <p>Phân vân chưa biết chọn cái nào? Chọn 1 nhóm bên dưới hoặc bấm <strong>+ So sánh</strong> trên các thẻ công cụ.</p>
+            <h2 id="compareSectionTitle">So Sánh Nhanh Trong Mục Này</h2>
+            <p>Đối chiếu các công cụ cùng chức năng hoặc bấm <strong>+ So sánh</strong> trên từng thẻ để tự chọn.</p>
           </div>
         </div>
 

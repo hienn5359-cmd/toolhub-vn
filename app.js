@@ -5,16 +5,153 @@
   const PAGE_SIZE = 24;
   const MAX_COMPARE = 4;
 
+  const CATEGORY_PROBLEMS = {
+    "ai-assistant": [
+      {
+        id: "ai-study-writing",
+        label: "Học sinh / SV: Giải bài, viết văn & dịch thuật",
+        description: "Gợi ý dàn ý viết văn tự nhiên, sửa ngữ pháp tiếng Anh, học tài liệu dài.",
+        toolIds: ["chatgpt", "claude", "gemini-web", "notebooklm", "grammarly", "deepl"],
+      },
+      {
+        id: "ai-slides-research",
+        label: "Làm slide thuyết trình, vẽ sơ đồ & tra cứu",
+        description: "Tạo slide PowerPoint, infographic quy trình và tìm thông tin có nguồn.",
+        toolIds: ["gamma", "napkin-ai", "perplexity", "google-ai-studio"],
+      },
+      {
+        id: "ai-transcribe",
+        label: "Chép lời cuộc họp & tạo phụ đề tự động",
+        description: "Chuyển giọng nói thành văn bản hoặc file .SRT chạy offline miễn phí.",
+        toolIds: ["vibe-transcribe", "openai-whisper"],
+      },
+    ],
+    "office-study": [
+      {
+        id: "office-pdf",
+        label: "Xử lý PDF: Nén, ghép, tách & chuyển Word",
+        description: "Nén PDF gửi email hoặc gộp/tách trang không dính watermark.",
+        toolIds: ["pdf24-tools", "ilovepdf", "stirling-pdf"],
+      },
+      {
+        id: "student-math-lab",
+        label: "Học sinh: Giải Toán, vẽ đồ thị & thí nghiệm Lý/Hóa",
+        description: "Kiểm tra kết quả Toán-Lý-Hóa, vẽ hình 3D và mô phỏng thí nghiệm ảo.",
+        toolIds: ["geogebra", "wolframalpha", "phet", "anki"],
+      },
+      {
+        id: "teacher-classroom",
+        label: "Giáo viên: Ra đề, chấm bài & xếp thời khóa biểu",
+        description: "Tạo trắc nghiệm tự chấm điểm, giao bài và xếp lịch dạy tránh trùng tiết.",
+        toolIds: ["quizizz", "kahoot", "google-classroom", "fet-timetable"],
+      },
+      {
+        id: "office-docs-notes",
+        label: "Soạn thảo, ghi chú, vẽ sơ đồ & chia việc nhóm",
+        description: "Thay thế MS Office miễn phí, lưu ghi chú môn học và theo dõi tiến độ.",
+        toolIds: ["libreoffice", "notion", "obsidian", "zotero", "excalidraw", "draw-io", "trello"],
+      },
+    ],
+    "design-media": [
+      {
+        id: "design-thumb",
+        label: "Làm thumbnail, tách nền & làm nét ảnh",
+        description: "Tạo ảnh bìa, xóa phông sản phẩm và phóng to ảnh mờ không cần cài app nặng.",
+        toolIds: ["canva", "photopea", "figma", "remove-bg", "upscayl", "ideogram", "leonardo-ai"],
+      },
+      {
+        id: "design-video",
+        label: "Dựng video, cắt clip dọc TikTok & nén file",
+        description: "Edit video không logo, cắt nhanh VOD và giảm dung lượng gửi qua mạng.",
+        toolIds: ["capcut", "davinci-resolve", "shotcut", "kdenlive", "losslesscut", "handbrake", "opus-clip", "clipchamp"],
+      },
+      {
+        id: "design-audio-stream",
+        label: "Quay màn hình, lọc ồn mic & giọng AI/nhạc nền",
+        description: "Thu âm sạch tiếng ồn, biến điện thoại thành webcam và tạo nhạc nền.",
+        toolIds: ["obs-studio", "vdo-ninja", "nvidia-broadcast", "krisp", "discord-krisp-guide", "steelseries-gg-sonar", "elevenlabs", "suno", "udio", "audacity", "freesound"],
+      },
+    ],
+    "dev-tech": [
+      {
+        id: "dev-code-api",
+        label: "Soạn code, quản lý Git & test API nhẹ máy",
+        description: "Bộ công cụ lập trình hàng ngày nhẹ, sạch và tiện thao tác.",
+        toolIds: ["vs-code", "github", "hoppscotch", "microsoft-powertoys", "sharex"],
+      },
+      {
+        id: "dev-hosting-db",
+        label: "Host web 0đ, dựng UI & tạo Backend nhanh",
+        description: "Đưa trang web tĩnh/app lên mạng miễn phí không tốn tiền server.",
+        toolIds: ["cloudflare-pages", "vercel", "supabase", "tailwind-css", "tabler-icons"],
+      },
+      {
+        id: "dev-automation",
+        label: "Tự động hóa quy trình làm việc",
+        description: "Nối Telegram, Gmail, Sheets và AI chạy tự động không mất phí Zapier.",
+        toolIds: ["n8n"],
+      },
+    ],
+    "pc-utilities": [
+      {
+        id: "pc-transfer-find",
+        label: "Gửi file không dây, tìm file nhanh & giải nén",
+        description: "Chuyển ảnh/video nét nguyên bản từ điện thoại sang PC qua Wi-Fi.",
+        toolIds: ["localsend", "everything-search", "7-zip"],
+      },
+      {
+        id: "pc-clean-hardware",
+        label: "Dọn ổ C đầy, đo nhiệt độ & chỉnh tốc độ quạt",
+        description: "Tìm file chiếm dung lượng, check sức khỏe SSD và giảm nóng máy.",
+        toolIds: ["windirstat", "bleachbit", "crystaldiskinfo", "hwinfo64", "cpu-z", "gpu-z", "fan-control", "ddu", "process-lasso"],
+      },
+      {
+        id: "pc-security-remote",
+        label: "Lưu mật khẩu, VPN miễn phí & điều khiển PC từ xa",
+        description: "Bảo vệ tài khoản an toàn và stream/remote máy tính độ trễ thấp.",
+        toolIds: ["bitwarden", "keepassxc", "proton-vpn", "sunshine", "moonlight", "parsec"],
+      },
+    ],
+    "gaming-entertainment": [
+      {
+        id: "game-stats-rank",
+        label: "Soi lịch sử đấu, đội hình meta & leo rank",
+        description: "Tra cứu tướng mạnh, tỷ lệ thắng và phân tích điểm yếu trận đấu.",
+        toolIds: ["op-gg", "u-gg", "porofessor", "tracker-gg", "metatft", "tactics-tools", "leetify", "liquipedia", "vlr-gg", "dotabuff", "opendota", "faceit"],
+      },
+      {
+        id: "game-deals-fix",
+        label: "Săn deal game bản quyền & sửa lỗi game cũ",
+        description: "Canh giá sale chạm đáy, săn game free và sửa lỗi crash trên Win 11.",
+        toolIds: ["steamdb", "gg-deals", "isthereanydeal", "howlongtobeat", "pcgamingwiki", "protondb"],
+      },
+      {
+        id: "game-fps-mod",
+        label: "Gom launcher, đo FPS, cắt highlight & tải mod sạch",
+        description: "Quản lý game tập trung, tối ưu hiệu năng và tải mod không virus.",
+        toolIds: ["playnite", "heroic-games-launcher", "msi-afterburner", "borderless-gaming", "capframex", "medal-tv", "modrinth", "curseforge", "nexus-mods", "prismlauncher", "itch-io"],
+      },
+    ],
+  };
+
   const COMPARE_PRESETS = [
-    { id: "pdf", label: "Xử lý PDF", toolIds: ["pdf24-tools", "ilovepdf", "stirling-pdf"] },
-    { id: "notes", label: "Ghi chú & Học tập", toolIds: ["notion", "obsidian", "anki", "notebooklm"] },
-    { id: "design", label: "Ảnh & Thiết kế", toolIds: ["canva", "photopea", "figma"] },
-    { id: "video", label: "Edit & Cắt Video", toolIds: ["capcut", "davinci-resolve", "shotcut", "losslesscut"] },
-    { id: "audio", label: "Lọc ồn & Âm thanh", toolIds: ["nvidia-broadcast", "krisp", "discord-krisp-guide", "steelseries-gg-sonar"] },
-    { id: "password", label: "Lưu mật khẩu", toolIds: ["bitwarden", "keepassxc"] },
-    { id: "hosting", label: "Host Web 0đ", toolIds: ["github", "cloudflare-pages", "vercel"] },
-    { id: "pc", label: "Kiểm tra & Dọn PC", toolIds: ["hwinfo64", "windirstat", "everything-search", "bleachbit"] },
-    { id: "gaming", label: "Mod & Stats Game", toolIds: ["modrinth", "curseforge", "op-gg", "tracker-gg"] },
+    { id: "ai-chat", category: "ai-assistant", label: "Trợ lý AI đa năng", toolIds: ["chatgpt", "claude", "gemini-web", "perplexity"] },
+    { id: "ai-slide", category: "ai-assistant", label: "Tạo Slide & Sơ đồ AI", toolIds: ["gamma", "napkin-ai", "notebooklm"] },
+    { id: "ai-trans", category: "ai-assistant", label: "Dịch & Chép lời", toolIds: ["deepl", "grammarly", "vibe-transcribe", "openai-whisper"] },
+    { id: "pdf", category: "office-study", label: "Xử lý PDF", toolIds: ["pdf24-tools", "ilovepdf", "stirling-pdf"] },
+    { id: "notes", category: "office-study", label: "Ghi chú & Ôn thi", toolIds: ["notion", "obsidian", "anki", "zotero"] },
+    { id: "school", category: "office-study", label: "Dạy học & Lớp học", toolIds: ["quizizz", "kahoot", "google-classroom", "fet-timetable"] },
+    { id: "design", category: "design-media", label: "Ảnh & Thiết kế", toolIds: ["canva", "photopea", "figma"] },
+    { id: "video", category: "design-media", label: "Edit & Cắt Video", toolIds: ["capcut", "davinci-resolve", "shotcut", "losslesscut"] },
+    { id: "audio", category: "design-media", label: "Lọc ồn & Âm thanh", toolIds: ["nvidia-broadcast", "krisp", "discord-krisp-guide", "steelseries-gg-sonar"] },
+    { id: "hosting", category: "dev-tech", label: "Host Web 0đ", toolIds: ["github", "cloudflare-pages", "vercel"] },
+    { id: "dev-stack", category: "dev-tech", label: "Code, API & Backend", toolIds: ["vs-code", "hoppscotch", "supabase", "n8n"] },
+    { id: "pc", category: "pc-utilities", label: "Kiểm tra & Dọn PC", toolIds: ["hwinfo64", "windirstat", "everything-search", "bleachbit"] },
+    { id: "password", category: "pc-utilities", label: "Lưu mật khẩu", toolIds: ["bitwarden", "keepassxc"] },
+    { id: "remote", category: "pc-utilities", label: "Điều khiển PC từ xa", toolIds: ["sunshine", "moonlight", "parsec"] },
+    { id: "gaming-mod", category: "gaming-entertainment", label: "Mod & Launcher Minecraft", toolIds: ["modrinth", "curseforge", "prismlauncher", "lunar-client"] },
+    { id: "gaming-stats", category: "gaming-entertainment", label: "Soi Stats Game", toolIds: ["op-gg", "u-gg", "porofessor", "tracker-gg"] },
+    { id: "gaming-deal", category: "gaming-entertainment", label: "Săn Deal Game", toolIds: ["steamdb", "gg-deals", "isthereanydeal"] },
   ];
 
   const state = {
@@ -29,7 +166,6 @@
     savedIds: new Set(loadSavedIds()),
     compareIds: [],
     activePresetId: COMPARE_PRESETS[0].id,
-    domain: "all",
     problem: "all",
     activeToolId: null,
   };
@@ -39,8 +175,8 @@
     statTotalTools: document.getElementById("statTotalTools"),
     statFreeRatio: document.getElementById("statFreeRatio"),
     statUpdatedAt: document.getElementById("statUpdatedAt"),
-    domainSelect: document.getElementById("domainSelect"),
-    problemSelect: document.getElementById("problemSelect"),
+    problemFilterBar: document.getElementById("problemFilterBar"),
+    problemPills: document.getElementById("problemPills"),
     problemBanner: document.getElementById("problemBanner"),
     problemBannerTitle: document.getElementById("problemBannerTitle"),
     problemBannerDesc: document.getElementById("problemBannerDesc"),
@@ -59,6 +195,8 @@
     savedCount: document.getElementById("savedCount"),
     bookmarkFilterBtn: document.getElementById("bookmarkFilterBtn"),
     resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+    compareSection: document.getElementById("compare"),
+    compareSectionTitle: document.getElementById("compareSectionTitle"),
     comparePresets: document.getElementById("comparePresets"),
     compareTableWrap: document.getElementById("compareTableWrap"),
     compareTray: document.getElementById("compareTray"),
@@ -305,40 +443,23 @@
     els.featuredGrid.innerHTML = featured.map((t) => createToolCardHtml(t, true)).join("");
   }
 
-  function getProblemFilterContext() {
-    const domains = state.data?.problem_domains || [];
-    if (state.problem !== "all") {
-      for (const dom of domains) {
-        const found = (dom.problems || []).find((p) => p.id === state.problem);
-        if (found) {
-          return {
-            domain: dom,
-            problem: found,
-            allowedIds: new Set(found.tool_ids || []),
-          };
-        }
-      }
-    }
-    if (state.domain !== "all") {
-      const dom = domains.find((d) => d.id === state.domain);
-      if (dom) {
-        const ids = new Set();
-        for (const p of dom.problems || []) {
-          for (const id of p.tool_ids || []) ids.add(id);
-        }
-        return { domain: dom, problem: null, allowedIds: ids };
-      }
-    }
-    return { domain: null, problem: null, allowedIds: null };
+  function getActiveProblemObj() {
+    if (state.category === "all" || state.problem === "all") return null;
+    const list = CATEGORY_PROBLEMS[state.category] || [];
+    return list.find((p) => p.id === state.problem) || null;
   }
 
   function getFilteredTools() {
     const q = state.query.trim().toLowerCase();
-    const { allowedIds } = getProblemFilterContext();
+    const activeProb = getActiveProblemObj();
+    const probIds = activeProb ? new Set(activeProb.toolIds || []) : null;
     const list = (state.data.tools || []).filter((tool) => {
-      if (allowedIds && !allowedIds.has(tool.id)) return false;
+      if (probIds) {
+        if (!probIds.has(tool.id)) return false;
+      } else if (state.category !== "all" && tool.category !== state.category) {
+        return false;
+      }
       if (state.onlySaved && !state.savedIds.has(tool.id)) return false;
-      if (state.category !== "all" && tool.category !== state.category) return false;
       if (state.pricing !== "all" && tool.pricing !== state.pricing) return false;
       if (state.platform !== "all" && !(tool.platforms || []).includes(state.platform)) return false;
 
@@ -458,7 +579,6 @@
     state.category = "all";
     state.pricing = "all";
     state.platform = "all";
-    state.domain = "all";
     state.problem = "all";
     state.query = "";
     state.onlySaved = false;
@@ -469,9 +589,10 @@
     document.querySelectorAll(".filter-pill").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.pricing === "all");
     });
-    renderDomainAndProblemSelects();
     renderCategoryTabs();
+    renderProblemFilterBar();
     renderDirectory();
+    renderCompareSection();
   }
 
   function bindEvents() {
@@ -496,9 +617,12 @@
       const btn = e.target.closest("[data-category]");
       if (!btn) return;
       state.category = btn.dataset.category || "all";
+      state.problem = "all";
       state.visibleLimit = PAGE_SIZE;
       renderCategoryTabs();
+      renderProblemFilterBar();
       renderDirectory();
+      renderCompareSection();
     });
 
     document.querySelectorAll(".filter-pill").forEach((pill) => {
@@ -565,37 +689,26 @@
       }
     });
 
-    els.domainSelect?.addEventListener("change", (e) => {
-      state.domain = e.target.value;
-      state.problem = "all";
+    els.problemPills?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-problem-id]");
+      if (!btn) return;
+      state.problem = btn.dataset.problemId || "all";
       state.visibleLimit = PAGE_SIZE;
-      renderDomainAndProblemSelects();
-      renderDirectory();
-    });
-
-    els.problemSelect?.addEventListener("change", (e) => {
-      state.problem = e.target.value;
-      if (state.problem !== "all") {
-        const ctx = getProblemFilterContext();
-        if (ctx.domain) state.domain = ctx.domain.id;
-      }
-      state.visibleLimit = PAGE_SIZE;
-      renderDomainAndProblemSelects();
+      renderProblemFilterBar();
       renderDirectory();
     });
 
     els.problemCompareBtn?.addEventListener("click", () => {
-      const ctx = getProblemFilterContext();
-      if (ctx.problem && (ctx.problem.tool_ids || []).length >= 2) {
-        openCompareModal(ctx.problem.tool_ids.slice(0, MAX_COMPARE));
+      const prob = getActiveProblemObj();
+      if (prob && (prob.toolIds || []).length >= 2) {
+        openCompareModal(prob.toolIds.slice(0, MAX_COMPARE));
       }
     });
 
     els.problemClearBtn?.addEventListener("click", () => {
-      state.domain = "all";
       state.problem = "all";
       state.visibleLimit = PAGE_SIZE;
-      renderDomainAndProblemSelects();
+      renderProblemFilterBar();
       renderDirectory();
     });
 
@@ -762,23 +875,44 @@
   }
 
   function renderCompareSection() {
-    if (!els.comparePresets || !els.compareTableWrap) return;
-    els.comparePresets.innerHTML = COMPARE_PRESETS.map((preset) => {
-      const active = preset.id === state.activePresetId;
-      return `
-        <button
-          type="button"
-          class="compare-preset-btn ${active ? "is-active" : ""}"
-          role="tab"
-          aria-selected="${active ? "true" : "false"}"
-          data-preset-id="${escapeHtml(preset.id)}"
-        >
-          ${escapeHtml(preset.label)}
-        </button>
-      `;
-    }).join("");
+    if (!els.compareSection || !els.comparePresets || !els.compareTableWrap) return;
+    if (state.category === "all") {
+      els.compareSection.hidden = true;
+      return;
+    }
 
-    const activePreset = COMPARE_PRESETS.find((p) => p.id === state.activePresetId) || COMPARE_PRESETS[0];
+    const catPresets = COMPARE_PRESETS.filter((p) => p.category === state.category);
+    if (catPresets.length === 0) {
+      els.compareSection.hidden = true;
+      return;
+    }
+
+    els.compareSection.hidden = false;
+    if (els.compareSectionTitle) {
+      els.compareSectionTitle.textContent = `So Sánh Nhanh: ${getCategoryName(state.category)}`;
+    }
+    if (!catPresets.some((p) => p.id === state.activePresetId)) {
+      state.activePresetId = catPresets[0].id;
+    }
+
+    els.comparePresets.innerHTML = catPresets
+      .map((preset) => {
+        const active = preset.id === state.activePresetId;
+        return `
+          <button
+            type="button"
+            class="compare-preset-btn ${active ? "is-active" : ""}"
+            role="tab"
+            aria-selected="${active ? "true" : "false"}"
+            data-preset-id="${escapeHtml(preset.id)}"
+          >
+            ${escapeHtml(preset.label)}
+          </button>
+        `;
+      })
+      .join("");
+
+    const activePreset = catPresets.find((p) => p.id === state.activePresetId) || catPresets[0];
     const tools = getToolsByIds(activePreset.toolIds);
     els.compareTableWrap.innerHTML = buildComparisonTableHtml(tools);
   }
@@ -841,7 +975,10 @@
     state.query = queryText || "";
     if (categoryId) {
       state.category = categoryId;
+      state.problem = "all";
       renderCategoryTabs();
+      renderProblemFilterBar();
+      renderCompareSection();
     }
     state.visibleLimit = PAGE_SIZE;
     els.searchInput.value = state.query;
@@ -849,38 +986,47 @@
     document.getElementById("directory")?.scrollIntoView({ behavior: "smooth" });
   }
 
-  function renderDomainAndProblemSelects() {
-    if (!els.domainSelect || !els.problemSelect) return;
-    const domains = state.data?.problem_domains || [];
+  function renderProblemFilterBar() {
+    if (!els.problemFilterBar || !els.problemPills) return;
+    if (state.category === "all") {
+      els.problemFilterBar.hidden = true;
+      if (els.problemBanner) els.problemBanner.hidden = true;
+      return;
+    }
 
-    els.domainSelect.innerHTML =
-      '<option value="all">Tất cả lĩnh vực</option>' +
-      domains
-        .map((d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.name)} (${escapeHtml(d.audience || "")})</option>`)
-        .join("");
-    els.domainSelect.value = state.domain;
+    const problems = CATEGORY_PROBLEMS[state.category] || [];
+    if (problems.length === 0) {
+      els.problemFilterBar.hidden = true;
+      if (els.problemBanner) els.problemBanner.hidden = true;
+      return;
+    }
 
-    const visibleDomains = state.domain === "all" ? domains : domains.filter((d) => d.id === state.domain);
-    const problemOptions = visibleDomains
-      .map((d) => {
-        const opts = (d.problems || [])
-          .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)}</option>`)
-          .join("");
-        return state.domain === "all" ? `<optgroup label="${escapeHtml(d.name)}">${opts}</optgroup>` : opts;
+    els.problemFilterBar.hidden = false;
+    const pills = [{ id: "all", label: "Tất cả trong mục này" }, ...problems];
+    els.problemPills.innerHTML = pills
+      .map((p) => {
+        const active = state.problem === p.id;
+        return `
+          <button
+            type="button"
+            class="problem-pill ${active ? "is-active" : ""}"
+            aria-pressed="${active ? "true" : "false"}"
+            data-problem-id="${escapeHtml(p.id)}"
+          >
+            ${escapeHtml(p.label)}
+          </button>
+        `;
       })
       .join("");
 
-    els.problemSelect.innerHTML = '<option value="all">Tất cả vấn đề</option>' + problemOptions;
-    els.problemSelect.value = state.problem;
-
     if (els.problemBanner) {
-      const ctx = getProblemFilterContext();
-      if (ctx.problem) {
+      const prob = getActiveProblemObj();
+      if (prob) {
         els.problemBanner.hidden = false;
-        els.problemBannerTitle.textContent = `${ctx.domain.name} — ${ctx.problem.title}`;
-        els.problemBannerDesc.textContent = ctx.problem.description || "";
+        els.problemBannerTitle.textContent = `${getCategoryName(state.category)} — ${prob.label}`;
+        els.problemBannerDesc.textContent = prob.description || "";
         if (els.problemCompareBtn) {
-          els.problemCompareBtn.hidden = (ctx.problem.tool_ids || []).length < 2;
+          els.problemCompareBtn.hidden = (prob.toolIds || []).length < 2;
         }
       } else {
         els.problemBanner.hidden = true;
@@ -892,8 +1038,8 @@
     try {
       state.data = await loadData();
       updateHeaderStats();
-      renderDomainAndProblemSelects();
       renderCategoryTabs();
+      renderProblemFilterBar();
       renderFeatured();
       renderDirectory();
       renderCompareSection();

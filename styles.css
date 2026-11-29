@@ -1504,28 +1504,51 @@ h3 {
   }
 }
 
-/* Problem & Domain Filter Row inside Directory */
-.problem-filter-row {
-  display: grid;
-  grid-template-columns: minmax(220px, 1fr) minmax(260px, 1.6fr);
-  gap: 12px;
+/* Contextual Problem Pills (shown only inside a selected category) */
+.problem-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
   padding-top: 12px;
   border-top: 1px solid rgba(167, 139, 250, 0.14);
 }
 
-.problem-filter-field {
+.problem-filter-bar[hidden] {
+  display: none;
+}
+
+.problem-pills {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
-.problem-filter-field label {
-  white-space: nowrap;
+.problem-pill {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 15, 35, 0.65);
+  border: 1px solid var(--color-border);
+  color: var(--color-fg-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: all var(--transition-fast);
 }
 
-.problem-filter-field select {
-  width: 100%;
-  min-width: 0;
+.problem-pill:hover {
+  color: #fff;
+  border-color: var(--color-secondary);
+}
+
+.problem-pill.is-active {
+  background: rgba(244, 63, 94, 0.2);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+.compare-section[hidden] {
+  display: none;
 }
 
 .problem-banner {
@@ -1561,12 +1584,6 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-@media (max-width: 767px) {
-  .problem-filter-row {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 480px) {
