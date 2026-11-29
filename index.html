@@ -44,6 +44,7 @@
       <nav class="main-nav" aria-label="Điều hướng chính">
         <a href="#featured">Nổi bật</a>
         <a href="#directory">Kho công cụ</a>
+        <a href="#compare">So sánh</a>
         <a href="#trust">Cam kết sạch</a>
       </nav>
 
@@ -220,6 +221,20 @@
       </div>
     </section>
 
+    <section id="compare" class="section compare-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>So Sánh Nhanh Công Cụ Cùng Chức Năng</h2>
+            <p>Phân vân chưa biết chọn cái nào? Chọn 1 nhóm bên dưới hoặc bấm <strong>+ So sánh</strong> trên các thẻ công cụ.</p>
+          </div>
+        </div>
+
+        <div id="comparePresets" class="compare-presets" role="tablist" aria-label="Nhóm công cụ so sánh nhanh"></div>
+        <div id="compareTableWrap" class="compare-table-wrap" aria-live="polite"></div>
+      </div>
+    </section>
+
     <section id="trust" class="section trust-section">
       <div class="container">
         <div class="section-head">
@@ -375,6 +390,34 @@
     </div>
   </div>
 
+  <!-- Thanh chọn so sánh nổi -->
+  <div id="compareTray" class="compare-tray" role="region" aria-label="Danh sách công cụ đang chọn so sánh" hidden>
+    <div id="compareTrayChips" class="compare-tray-chips"></div>
+    <div class="compare-tray-actions">
+      <button type="button" id="openCompareModalBtn" class="btn btn-accent">So sánh ngay</button>
+      <button type="button" id="clearCompareBtn" class="btn btn-ghost">Xóa chọn</button>
+    </div>
+  </div>
+
+  <!-- Modal Bảng So Sánh Tùy Chỉnh -->
+  <div id="compareModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle" hidden>
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="compareModalTitle">Bảng So Sánh Công Cụ</h2>
+          <p class="modal-tagline">Đối chiếu trực tiếp mức giá, nền tảng, điểm mạnh và hạn chế.</p>
+        </div>
+        <button type="button" id="closeCompareModalBtn" class="icon-btn" aria-label="Đóng bảng so sánh">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div id="compareModalBody" class="compare-modal-body"></div>
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
   <!-- Trợ lý AI tìm công cụ -->
@@ -423,6 +466,7 @@
     <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
 
     <div class="chat-suggestions" id="chatSuggestions" aria-label="Câu hỏi gợi ý">
+      <button type="button" class="chat-suggest-chip" data-prompt="So sánh PDF24 và iLovePDF">So sánh PDF24 vs iLovePDF</button>
       <button type="button" class="chat-suggest-chip" data-prompt="Nén và ghép file PDF miễn phí">Nén &amp; ghép PDF</button>
       <button type="button" class="chat-suggest-chip" data-prompt="Làm slide thuyết trình bằng AI">Làm slide AI</button>
       <button type="button" class="chat-suggest-chip" data-prompt="Tách nền ảnh làm thumbnail không cần cài app">Tách nền ảnh</button>

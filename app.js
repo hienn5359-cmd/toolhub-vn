@@ -3,6 +3,19 @@
 
   const STORAGE_KEY = "gamerhub_vn_saved_tools_v1";
   const PAGE_SIZE = 24;
+  const MAX_COMPARE = 4;
+
+  const COMPARE_PRESETS = [
+    { id: "pdf", label: "Xử lý PDF", toolIds: ["pdf24-tools", "ilovepdf", "stirling-pdf"] },
+    { id: "notes", label: "Ghi chú & Học tập", toolIds: ["notion", "obsidian", "anki", "notebooklm"] },
+    { id: "design", label: "Ảnh & Thiết kế", toolIds: ["canva", "photopea", "figma"] },
+    { id: "video", label: "Edit & Cắt Video", toolIds: ["capcut", "davinci-resolve", "shotcut", "losslesscut"] },
+    { id: "audio", label: "Lọc ồn & Âm thanh", toolIds: ["nvidia-broadcast", "krisp", "discord-krisp-guide", "steelseries-gg-sonar"] },
+    { id: "password", label: "Lưu mật khẩu", toolIds: ["bitwarden", "keepassxc"] },
+    { id: "hosting", label: "Host Web 0đ", toolIds: ["github", "cloudflare-pages", "vercel"] },
+    { id: "pc", label: "Kiểm tra & Dọn PC", toolIds: ["hwinfo64", "windirstat", "everything-search", "bleachbit"] },
+    { id: "gaming", label: "Mod & Stats Game", toolIds: ["modrinth", "curseforge", "op-gg", "tracker-gg"] },
+  ];
 
   const state = {
     data: null,
@@ -14,6 +27,8 @@
     onlySaved: false,
     visibleLimit: PAGE_SIZE,
     savedIds: new Set(loadSavedIds()),
+    compareIds: [],
+    activePresetId: COMPARE_PRESETS[0].id,
     activeToolId: null,
   };
 
@@ -35,6 +50,15 @@
     savedCount: document.getElementById("savedCount"),
     bookmarkFilterBtn: document.getElementById("bookmarkFilterBtn"),
     resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+    comparePresets: document.getElementById("comparePresets"),
+    compareTableWrap: document.getElementById("compareTableWrap"),
+    compareTray: document.getElementById("compareTray"),
+    compareTrayChips: document.getElementById("compareTrayChips"),
+    openCompareModalBtn: document.getElementById("openCompareModalBtn"),
+    clearCompareBtn: document.getElementById("clearCompareBtn"),
+    compareModal: document.getElementById("compareModal"),
+    compareModalBody: document.getElementById("compareModalBody"),
+    closeCompareModalBtn: document.getElementById("closeCompareModalBtn"),
     toolModal: document.getElementById("toolModal"),
     modalTitle: document.getElementById("modalTitle"),
     modalTagline: document.getElementById("modalTagline"),
@@ -184,6 +208,7 @@
 
   function createToolCardHtml(tool, isFeaturedSection) {
     const isSaved = state.savedIds.has(tool.id);
+    const isCompared = state.compareIds.includes(tool.id);
     const pricingClass = `badge-${escapeHtml(tool.pricing || "free")}`;
     const catName = getCategoryName(tool.category);
     const outUrl = getOutboundUrl(tool);
@@ -198,18 +223,29 @@
               <span class="badge ${pricingClass}">${escapeHtml(tool.pricing_label || "Free")}</span>
               ${tool.verified_clean ? '<span class="badge badge-clean">Link sạch</span>' : ""}
             </div>
-            <button
-              type="button"
-              class="bookmark-btn ${isSaved ? "is-saved" : ""}"
-              data-bookmark-id="${escapeHtml(tool.id)}"
-              aria-label="${isSaved ? "Bỏ lưu công cụ" : "Lưu công cụ"}"
-              aria-pressed="${isSaved ? "true" : "false"}"
-              title="${isSaved ? "Đã lưu" : "Lưu để xem sau"}"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-              </svg>
-            </button>
+            <div class="card-top-actions">
+              <button
+                type="button"
+                class="compare-toggle-btn ${isCompared ? "is-selected" : ""}"
+                data-compare-id="${escapeHtml(tool.id)}"
+                aria-pressed="${isCompared ? "true" : "false"}"
+                title="Chọn để so sánh ngang hàng"
+              >
+                ${isCompared ? "Đã chọn" : "+ So sánh"}
+              </button>
+              <button
+                type="button"
+                class="bookmark-btn ${isSaved ? "is-saved" : ""}"
+                data-bookmark-id="${escapeHtml(tool.id)}"
+                aria-label="${isSaved ? "Bỏ lưu công cụ" : "Lưu công cụ"}"
+                aria-pressed="${isSaved ? "true" : "false"}"
+                title="${isSaved ? "Đã lưu" : "Lưu để xem sau"}"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </button>
+            </div>
           </div>
 
           <div class="card-title-row">
@@ -475,7 +511,44 @@
       const bookmarkBtn = e.target.closest("[data-bookmark-id]");
       if (bookmarkBtn) {
         toggleBookmark(bookmarkBtn.dataset.bookmarkId);
+        return;
       }
+      const compareBtn = e.target.closest("[data-compare-id]");
+      if (compareBtn) {
+        toggleCompare(compareBtn.dataset.compareId);
+        return;
+      }
+      const removeCompareBtn = e.target.closest("[data-remove-compare]");
+      if (removeCompareBtn) {
+        toggleCompare(removeCompareBtn.dataset.removeCompare);
+      }
+    });
+
+    els.comparePresets?.addEventListener("click", (e) => {
+      const presetBtn = e.target.closest("[data-preset-id]");
+      if (!presetBtn) return;
+      state.activePresetId = presetBtn.dataset.presetId || COMPARE_PRESETS[0].id;
+      renderCompareSection();
+    });
+
+    els.openCompareModalBtn?.addEventListener("click", () => {
+      if (state.compareIds.length < 2) {
+        showToast("Hãy chọn ít nhất 2 công cụ để so sánh.");
+        return;
+      }
+      openCompareModal(state.compareIds);
+    });
+
+    els.clearCompareBtn?.addEventListener("click", () => {
+      state.compareIds = [];
+      renderCompareTray();
+      renderFeatured();
+      renderDirectory();
+    });
+
+    els.closeCompareModalBtn?.addEventListener("click", closeCompareModal);
+    els.compareModal?.addEventListener("click", (e) => {
+      if (e.target === els.compareModal) closeCompareModal();
     });
 
     els.closeToolModalBtn.addEventListener("click", closeToolModal);
@@ -520,6 +593,7 @@
       if (e.key === "Escape") {
         if (!els.toolModal.hidden) closeToolModal();
         if (!els.suggestModal.hidden) closeSuggestModal();
+        if (els.compareModal && !els.compareModal.hidden) closeCompareModal();
       } else if (
         e.key === "/" &&
         document.activeElement?.tagName !== "INPUT" &&
@@ -529,6 +603,163 @@
         els.searchInput.focus();
       }
     });
+  }
+
+  function getToolsByIds(ids) {
+    const byId = new Map((state.data?.tools || []).map((t) => [t.id, t]));
+    return (ids || []).map((id) => byId.get(id)).filter(Boolean);
+  }
+
+  function buildComparisonTableHtml(tools) {
+    if (!tools || tools.length === 0) {
+      return '<p class="empty-state">Chưa có công cụ nào để so sánh.</p>';
+    }
+
+    const headCols = tools
+      .map(
+        (t) => `
+        <th>
+          <div>${escapeHtml(t.name)}</div>
+          <small style="font-family: var(--font-body); font-weight: 500; color: var(--color-fg-muted);">
+            ${escapeHtml(getCategoryName(t.category))}
+          </small>
+        </th>`
+      )
+      .join("");
+
+    const rows = [
+      {
+        label: "Mức giá",
+        render: (t) => `<span class="badge badge-${escapeHtml(t.pricing || "free")}">${escapeHtml(t.pricing_label || "Free")}</span>`,
+      },
+      {
+        label: "Đánh giá & Tải",
+        render: (t) => `★ ${Number(t.rating || 4.5).toFixed(1)} • ${escapeHtml(formatDownloads(t.downloads))} lượt tải`,
+      },
+      {
+        label: "Nền tảng",
+        render: (t) => escapeHtml((t.platforms || []).join(", ")),
+      },
+      {
+        label: "Phù hợp nhất cho",
+        render: (t) => `<ul class="compare-list">${(t.games_or_use || []).map((u) => `<li>${escapeHtml(u)}</li>`).join("")}</ul>`,
+      },
+      {
+        label: "Điểm mạnh",
+        render: (t) => `<ul class="compare-list">${(t.pros || []).map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>`,
+      },
+      {
+        label: "Lưu ý / Hạn chế",
+        render: (t) => `<ul class="compare-list">${(t.cons || []).map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>`,
+      },
+      {
+        label: "Thao tác",
+        render: (t) => `
+          <div class="compare-cell-actions">
+            <button type="button" class="chat-mini-btn" data-detail-id="${escapeHtml(t.id)}">Hướng dẫn</button>
+            <a class="chat-mini-btn chat-mini-btn-primary" href="${escapeHtml(getOutboundUrl(t))}" target="_blank" rel="noopener noreferrer">Mở trang</a>
+          </div>
+        `,
+      },
+    ];
+
+    const bodyHtml = rows
+      .map(
+        (row) => `
+        <tr>
+          <th scope="row" class="compare-row-label">${escapeHtml(row.label)}</th>
+          ${tools.map((t) => `<td>${row.render(t)}</td>`).join("")}
+        </tr>`
+      )
+      .join("");
+
+    return `
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th class="compare-row-label">Tiêu chí</th>
+            ${headCols}
+          </tr>
+        </thead>
+        <tbody>${bodyHtml}</tbody>
+      </table>
+    `;
+  }
+
+  function renderCompareSection() {
+    if (!els.comparePresets || !els.compareTableWrap) return;
+    els.comparePresets.innerHTML = COMPARE_PRESETS.map((preset) => {
+      const active = preset.id === state.activePresetId;
+      return `
+        <button
+          type="button"
+          class="compare-preset-btn ${active ? "is-active" : ""}"
+          role="tab"
+          aria-selected="${active ? "true" : "false"}"
+          data-preset-id="${escapeHtml(preset.id)}"
+        >
+          ${escapeHtml(preset.label)}
+        </button>
+      `;
+    }).join("");
+
+    const activePreset = COMPARE_PRESETS.find((p) => p.id === state.activePresetId) || COMPARE_PRESETS[0];
+    const tools = getToolsByIds(activePreset.toolIds);
+    els.compareTableWrap.innerHTML = buildComparisonTableHtml(tools);
+  }
+
+  function renderCompareTray() {
+    if (!els.compareTray || !els.compareTrayChips) return;
+    const tools = getToolsByIds(state.compareIds);
+    if (tools.length === 0) {
+      els.compareTray.hidden = true;
+      return;
+    }
+
+    els.compareTray.hidden = false;
+    els.compareTrayChips.innerHTML = tools
+      .map(
+        (t) => `
+        <span class="compare-chip">
+          <span>${escapeHtml(t.name)}</span>
+          <button type="button" data-remove-compare="${escapeHtml(t.id)}" aria-label="Bỏ ${escapeHtml(t.name)}">&times;</button>
+        </span>
+      `
+      )
+      .join("");
+    els.openCompareModalBtn.textContent = `So sánh ngay (${tools.length}/${MAX_COMPARE})`;
+  }
+
+  function toggleCompare(toolId) {
+    const idx = state.compareIds.indexOf(toolId);
+    if (idx >= 0) {
+      state.compareIds.splice(idx, 1);
+    } else {
+      if (state.compareIds.length >= MAX_COMPARE) {
+        showToast(`Chỉ so sánh tối đa ${MAX_COMPARE} công cụ cùng lúc.`);
+        return;
+      }
+      state.compareIds.push(toolId);
+    }
+    renderCompareTray();
+    renderFeatured();
+    renderDirectory();
+  }
+
+  function openCompareModal(toolIds) {
+    if (!els.compareModal || !els.compareModalBody) return;
+    const tools = getToolsByIds(toolIds);
+    if (tools.length < 2) {
+      showToast("Cần ít nhất 2 công cụ để mở bảng so sánh.");
+      return;
+    }
+    els.compareModalBody.innerHTML = `<div class="compare-table-wrap">${buildComparisonTableHtml(tools)}</div>`;
+    els.compareModal.hidden = false;
+    els.closeCompareModalBtn.focus();
+  }
+
+  function closeCompareModal() {
+    if (els.compareModal) els.compareModal.hidden = true;
   }
 
   function applySearch(queryText, categoryId) {
@@ -550,10 +781,13 @@
       renderCategoryTabs();
       renderFeatured();
       renderDirectory();
+      renderCompareSection();
+      renderCompareTray();
       bindEvents();
 
       window.ToolHubApp = {
         openToolModal,
+        openCompareModal,
         applySearch,
         getData: () => state.data,
         formatDownloads,

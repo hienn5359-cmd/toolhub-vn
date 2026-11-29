@@ -90,11 +90,29 @@
       .replace(/'/g, "&#39;");
   }
 
+  const STOP_WORDS = new Set([
+    "so", "sanh", "va", "voi", "hay", "hoac", "vs", "giua", "cac", "tool", "cong", "cu",
+    "nen", "chon", "cai", "nao", "khac", "nhau", "toi", "muon", "minh", "can", "tim",
+    "giup", "cho", "de", "lam", "bang", "tren", "nhanh", "nhat", "duoc", "khong",
+  ]);
+
+  function isComparisonIntent(qNorm) {
+    return (
+      qNorm.includes("so sanh") ||
+      qNorm.includes(" vs ") ||
+      qNorm.includes("khac nhau") ||
+      qNorm.includes("chon cai nao") ||
+      qNorm.includes("hay la") ||
+      /\bhay\b/.test(qNorm)
+    );
+  }
+
   function scoreToolsForQuery(rawQuery, tools) {
     const qNorm = normalizeText(rawQuery);
-    if (!qNorm) return { matches: [], matchedCategories: [] };
+    if (!qNorm) return { matches: [], matchedCategories: [], wantsCompare: false };
 
-    const words = qNorm.split(" ").filter((w) => w.length >= 2);
+    const wantsCompare = isComparisonIntent(qNorm);
+    const words = qNorm.split(" ").filter((w) => w.length >= 2 && !STOP_WORDS.has(w));
     const expandedKeywords = new Set(words);
     const boostedCategories = new Set();
 
@@ -116,11 +134,13 @@
     for (const tool of tools) {
       let score = 0;
       const nameNorm = normalizeText(tool.name);
+      const idNorm = normalizeText(tool.id.replace(/-/g, " "));
       const taglineNorm = normalizeText(tool.tagline);
       const tagsNorm = normalizeText((tool.games_or_use || []).join(" "));
       const platformsNorm = normalizeText((tool.platforms || []).join(" "));
 
-      if (nameNorm === qNorm || nameNorm.includes(qNorm)) score += 25;
+      if (nameNorm === qNorm || (nameNorm.length >= 3 && qNorm.includes(nameNorm))) score += 30;
+      if (idNorm.length >= 3 && qNorm.includes(idNorm)) score += 24;
       if (taglineNorm.includes(qNorm)) score += 14;
       if (tagsNorm.includes(qNorm)) score += 14;
 
@@ -155,6 +175,7 @@
       matches: scored.slice(0, 4).map((item) => item.tool),
       totalMatched: scored.length,
       matchedCategories: Array.from(boostedCategories),
+      wantsCompare,
     };
   }
 
@@ -166,7 +187,7 @@
     els.messages.scrollTop = els.messages.scrollHeight;
   }
 
-  function appendBotResponse(introText, tools, extraSearchQuery) {
+  function appendBotResponse(introText, tools, extraSearchQuery, showCompareBtn) {
     const api = window.ToolHubApp;
     const wrapper = document.createElement("div");
     wrapper.className = "chat-msg chat-msg-bot";
@@ -198,15 +219,25 @@
       `;
     }
 
+    const compareIds = (tools || []).map((t) => t.id).join(",");
+    const compareActionHtml =
+      showCompareBtn && tools && tools.length >= 2
+        ? `<button type="button" class="chat-mini-btn chat-mini-btn-primary" data-chat-compare="${escapeHtml(compareIds)}">Mở bảng so sánh (${tools.length} tool)</button>`
+        : "";
+
     const filterActionHtml =
       extraSearchQuery && tools && tools.length > 0
         ? `<button type="button" class="chat-mini-btn" data-chat-filter="${escapeHtml(extraSearchQuery)}">Xem thêm kết quả trên trang</button>`
         : "";
 
+    const actionRow = compareActionHtml || filterActionHtml
+      ? `<div class="chat-tool-actions">${compareActionHtml}${filterActionHtml}</div>`
+      : "";
+
     wrapper.innerHTML = `
       <div class="chat-bubble">${escapeHtml(introText)}</div>
       ${cardsHtml}
-      ${filterActionHtml ? `<div>${filterActionHtml}</div>` : ""}
+      ${actionRow}
     `;
     els.messages.appendChild(wrapper);
     els.messages.scrollTop = els.messages.scrollHeight;
@@ -243,22 +274,23 @@
       }
     }
 
-    const { matches, totalMatched } = scoreToolsForQuery(query, data.tools);
+    const { matches, totalMatched, wantsCompare } = scoreToolsForQuery(query, data.tools);
     if (matches.length === 0) {
       appendBotResponse(
-        "Mình chưa tìm thấy công cụ khớp sát mô tả này trong kho. Bạn thử nói ngắn gọn hơn theo nhu cầu (VD: 'nén PDF', 'làm slide', 'tách nền ảnh', 'tạo phụ đề', 'kiểm tra SSD', 'gửi file không dây') hoặc bấm nút 'Đề xuất tool' ở góc trên để tụi mình bổ sung nhé!",
+        "Mình chưa tìm thấy công cụ khớp sát mô tả này trong kho. Bạn thử nói ngắn gọn hơn theo nhu cầu (VD: 'so sánh PDF24 và iLovePDF', 'làm slide', 'tách nền ảnh', 'kiểm tra SSD') hoặc bấm nút 'Đề xuất tool' ở góc trên để tụi mình bổ sung nhé!",
         []
       );
       return;
     }
 
-    const intro =
-      totalMatched > matches.length
+    const intro = wantsCompare && matches.length >= 2
+      ? `Mình đã gom ${matches.length} công cụ khớp nhất để bạn đối chiếu điểm mạnh, hạn chế và mức giá:`
+      : totalMatched > matches.length
         ? `Mình tìm thấy ${totalMatched} công cụ phù hợp. Đây là ${matches.length} lựa chọn nổi bật nhất cho nhu cầu của bạn:`
         : `Đây là ${matches.length} công cụ sạch, phù hợp nhất cho nhu cầu của bạn:`;
 
-    const firstKeyword = query.split(" ").find((w) => w.length >= 2) || "";
-    appendBotResponse(intro, matches, totalMatched > matches.length ? firstKeyword : "");
+    const firstKeyword = query.split(" ").find((w) => w.length >= 2 && !STOP_WORDS.has(normalizeText(w))) || "";
+    appendBotResponse(intro, matches, totalMatched > matches.length ? firstKeyword : "", matches.length >= 2);
   }
 
   function openChat() {
@@ -305,6 +337,12 @@
       const detailBtn = e.target.closest("[data-chat-detail]");
       if (detailBtn && window.ToolHubApp) {
         window.ToolHubApp.openToolModal(detailBtn.dataset.chatDetail);
+        return;
+      }
+      const compareBtn = e.target.closest("[data-chat-compare]");
+      if (compareBtn && window.ToolHubApp) {
+        const ids = (compareBtn.dataset.chatCompare || "").split(",").filter(Boolean);
+        window.ToolHubApp.openCompareModal(ids);
         return;
       }
       const filterBtn = e.target.closest("[data-chat-filter]");
