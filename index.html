@@ -42,7 +42,6 @@
       </a>
 
       <nav class="main-nav" aria-label="Điều hướng chính">
-        <a href="#problems">Theo vấn đề</a>
         <a href="#featured">Nổi bật</a>
         <a href="#directory">Kho công cụ</a>
         <a href="#compare">So sánh</a>
@@ -144,20 +143,6 @@
       </div>
     </section>
 
-    <section id="problems" class="section problems-section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Tìm Theo Lĩnh Vực &amp; Vấn Đề Cụ Thể</h2>
-            <p>Chọn lĩnh vực của bạn để xem từng vấn đề thường gặp và các công cụ giải quyết đúng việc đó.</p>
-          </div>
-        </div>
-
-        <div id="domainTabs" class="domain-tabs" role="tablist" aria-label="Chọn lĩnh vực"></div>
-        <div id="problemList" class="problem-list" aria-live="polite"></div>
-      </div>
-    </section>
-
     <section id="featured" class="section">
       <div class="container">
         <div class="section-head">
@@ -193,6 +178,21 @@
         <div class="filters-panel">
           <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Danh mục công cụ"></div>
 
+          <div class="problem-filter-row">
+            <div class="problem-filter-field">
+              <label for="domainSelect" class="filter-label">Lĩnh vực:</label>
+              <select id="domainSelect" class="control-select control-select-sm">
+                <option value="all">Tất cả lĩnh vực</option>
+              </select>
+            </div>
+            <div class="problem-filter-field problem-filter-field-wide">
+              <label for="problemSelect" class="filter-label">Vấn đề cần giải quyết:</label>
+              <select id="problemSelect" class="control-select control-select-sm">
+                <option value="all">Tất cả vấn đề</option>
+              </select>
+            </div>
+          </div>
+
           <div class="sub-filters">
             <div class="filter-group" role="group" aria-label="Lọc theo mức giá">
               <span class="filter-label">Mức giá:</span>
@@ -213,6 +213,17 @@
                 <option value="Mobile">Mobile</option>
               </select>
             </div>
+          </div>
+        </div>
+
+        <div id="problemBanner" class="problem-banner" hidden>
+          <div>
+            <strong id="problemBannerTitle"></strong>
+            <p id="problemBannerDesc"></p>
+          </div>
+          <div class="problem-banner-actions">
+            <button type="button" id="problemCompareBtn" class="btn btn-primary">So sánh nhóm này</button>
+            <button type="button" id="problemClearBtn" class="btn btn-ghost">Bỏ lọc vấn đề</button>
           </div>
         </div>
 

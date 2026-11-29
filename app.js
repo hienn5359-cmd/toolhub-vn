@@ -29,7 +29,8 @@
     savedIds: new Set(loadSavedIds()),
     compareIds: [],
     activePresetId: COMPARE_PRESETS[0].id,
-    activeDomainId: "school-education",
+    domain: "all",
+    problem: "all",
     activeToolId: null,
   };
 
@@ -38,8 +39,13 @@
     statTotalTools: document.getElementById("statTotalTools"),
     statFreeRatio: document.getElementById("statFreeRatio"),
     statUpdatedAt: document.getElementById("statUpdatedAt"),
-    domainTabs: document.getElementById("domainTabs"),
-    problemList: document.getElementById("problemList"),
+    domainSelect: document.getElementById("domainSelect"),
+    problemSelect: document.getElementById("problemSelect"),
+    problemBanner: document.getElementById("problemBanner"),
+    problemBannerTitle: document.getElementById("problemBannerTitle"),
+    problemBannerDesc: document.getElementById("problemBannerDesc"),
+    problemCompareBtn: document.getElementById("problemCompareBtn"),
+    problemClearBtn: document.getElementById("problemClearBtn"),
     featuredGrid: document.getElementById("featuredGrid"),
     categoryTabs: document.getElementById("categoryTabs"),
     platformSelect: document.getElementById("platformSelect"),
@@ -299,9 +305,38 @@
     els.featuredGrid.innerHTML = featured.map((t) => createToolCardHtml(t, true)).join("");
   }
 
+  function getProblemFilterContext() {
+    const domains = state.data?.problem_domains || [];
+    if (state.problem !== "all") {
+      for (const dom of domains) {
+        const found = (dom.problems || []).find((p) => p.id === state.problem);
+        if (found) {
+          return {
+            domain: dom,
+            problem: found,
+            allowedIds: new Set(found.tool_ids || []),
+          };
+        }
+      }
+    }
+    if (state.domain !== "all") {
+      const dom = domains.find((d) => d.id === state.domain);
+      if (dom) {
+        const ids = new Set();
+        for (const p of dom.problems || []) {
+          for (const id of p.tool_ids || []) ids.add(id);
+        }
+        return { domain: dom, problem: null, allowedIds: ids };
+      }
+    }
+    return { domain: null, problem: null, allowedIds: null };
+  }
+
   function getFilteredTools() {
     const q = state.query.trim().toLowerCase();
+    const { allowedIds } = getProblemFilterContext();
     const list = (state.data.tools || []).filter((tool) => {
+      if (allowedIds && !allowedIds.has(tool.id)) return false;
       if (state.onlySaved && !state.savedIds.has(tool.id)) return false;
       if (state.category !== "all" && tool.category !== state.category) return false;
       if (state.pricing !== "all" && tool.pricing !== state.pricing) return false;
@@ -423,6 +458,8 @@
     state.category = "all";
     state.pricing = "all";
     state.platform = "all";
+    state.domain = "all";
+    state.problem = "all";
     state.query = "";
     state.onlySaved = false;
     state.visibleLimit = PAGE_SIZE;
@@ -432,6 +469,7 @@
     document.querySelectorAll(".filter-pill").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.pricing === "all");
     });
+    renderDomainAndProblemSelects();
     renderCategoryTabs();
     renderDirectory();
   }
@@ -524,20 +562,41 @@
       const removeCompareBtn = e.target.closest("[data-remove-compare]");
       if (removeCompareBtn) {
         toggleCompare(removeCompareBtn.dataset.removeCompare);
-        return;
-      }
-      const compareGroupBtn = e.target.closest("[data-compare-group]");
-      if (compareGroupBtn) {
-        const ids = (compareGroupBtn.dataset.compareGroup || "").split(",").filter(Boolean);
-        openCompareModal(ids.slice(0, MAX_COMPARE));
       }
     });
 
-    els.domainTabs?.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-domain-id]");
-      if (!btn) return;
-      state.activeDomainId = btn.dataset.domainId || state.activeDomainId;
-      renderProblemsSection();
+    els.domainSelect?.addEventListener("change", (e) => {
+      state.domain = e.target.value;
+      state.problem = "all";
+      state.visibleLimit = PAGE_SIZE;
+      renderDomainAndProblemSelects();
+      renderDirectory();
+    });
+
+    els.problemSelect?.addEventListener("change", (e) => {
+      state.problem = e.target.value;
+      if (state.problem !== "all") {
+        const ctx = getProblemFilterContext();
+        if (ctx.domain) state.domain = ctx.domain.id;
+      }
+      state.visibleLimit = PAGE_SIZE;
+      renderDomainAndProblemSelects();
+      renderDirectory();
+    });
+
+    els.problemCompareBtn?.addEventListener("click", () => {
+      const ctx = getProblemFilterContext();
+      if (ctx.problem && (ctx.problem.tool_ids || []).length >= 2) {
+        openCompareModal(ctx.problem.tool_ids.slice(0, MAX_COMPARE));
+      }
+    });
+
+    els.problemClearBtn?.addEventListener("click", () => {
+      state.domain = "all";
+      state.problem = "all";
+      state.visibleLimit = PAGE_SIZE;
+      renderDomainAndProblemSelects();
+      renderDirectory();
     });
 
     els.comparePresets?.addEventListener("click", (e) => {
@@ -790,87 +849,50 @@
     document.getElementById("directory")?.scrollIntoView({ behavior: "smooth" });
   }
 
-  function renderProblemsSection() {
-    if (!els.domainTabs || !els.problemList) return;
+  function renderDomainAndProblemSelects() {
+    if (!els.domainSelect || !els.problemSelect) return;
     const domains = state.data?.problem_domains || [];
-    if (domains.length === 0) return;
 
-    if (!domains.some((d) => d.id === state.activeDomainId)) {
-      state.activeDomainId = domains[0].id;
+    els.domainSelect.innerHTML =
+      '<option value="all">Tất cả lĩnh vực</option>' +
+      domains
+        .map((d) => `<option value="${escapeHtml(d.id)}">${escapeHtml(d.name)} (${escapeHtml(d.audience || "")})</option>`)
+        .join("");
+    els.domainSelect.value = state.domain;
+
+    const visibleDomains = state.domain === "all" ? domains : domains.filter((d) => d.id === state.domain);
+    const problemOptions = visibleDomains
+      .map((d) => {
+        const opts = (d.problems || [])
+          .map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)}</option>`)
+          .join("");
+        return state.domain === "all" ? `<optgroup label="${escapeHtml(d.name)}">${opts}</optgroup>` : opts;
+      })
+      .join("");
+
+    els.problemSelect.innerHTML = '<option value="all">Tất cả vấn đề</option>' + problemOptions;
+    els.problemSelect.value = state.problem;
+
+    if (els.problemBanner) {
+      const ctx = getProblemFilterContext();
+      if (ctx.problem) {
+        els.problemBanner.hidden = false;
+        els.problemBannerTitle.textContent = `${ctx.domain.name} — ${ctx.problem.title}`;
+        els.problemBannerDesc.textContent = ctx.problem.description || "";
+        if (els.problemCompareBtn) {
+          els.problemCompareBtn.hidden = (ctx.problem.tool_ids || []).length < 2;
+        }
+      } else {
+        els.problemBanner.hidden = true;
+      }
     }
-
-    els.domainTabs.innerHTML = domains
-      .map((dom) => {
-        const active = dom.id === state.activeDomainId;
-        return `
-          <button
-            type="button"
-            class="domain-tab ${active ? "is-active" : ""}"
-            role="tab"
-            aria-selected="${active ? "true" : "false"}"
-            data-domain-id="${escapeHtml(dom.id)}"
-          >
-            <strong>${escapeHtml(dom.name)}</strong>
-            <span>${escapeHtml(dom.audience || "")}</span>
-          </button>
-        `;
-      })
-      .join("");
-
-    const activeDomain = domains.find((d) => d.id === state.activeDomainId) || domains[0];
-    els.problemList.innerHTML = (activeDomain.problems || [])
-      .map((prob) => {
-        const tools = getToolsByIds(prob.tool_ids);
-        const compareAttr = tools
-          .slice(0, MAX_COMPARE)
-          .map((t) => t.id)
-          .join(",");
-        return `
-          <article class="problem-block">
-            <div class="problem-block-head">
-              <div>
-                <h3>${escapeHtml(prob.title)}</h3>
-                <p>${escapeHtml(prob.description || "")}</p>
-              </div>
-              ${
-                tools.length >= 2
-                  ? `<button type="button" class="btn btn-ghost" data-compare-group="${escapeHtml(compareAttr)}">So sánh nhóm này</button>`
-                  : ""
-              }
-            </div>
-            <div class="problem-tools-grid">
-              ${tools
-                .map((t) => {
-                  const outUrl = getOutboundUrl(t);
-                  return `
-                    <div class="problem-tool-mini">
-                      <div>
-                        <div class="problem-tool-top">
-                          <strong>${escapeHtml(t.name)}</strong>
-                          <span class="badge badge-${escapeHtml(t.pricing || "free")}">${escapeHtml(t.pricing_label || "Free")}</span>
-                        </div>
-                        <p>${escapeHtml(t.tagline)}</p>
-                      </div>
-                      <div class="chat-tool-actions">
-                        <button type="button" class="chat-mini-btn" data-detail-id="${escapeHtml(t.id)}">Hướng dẫn</button>
-                        <a class="chat-mini-btn chat-mini-btn-primary" href="${escapeHtml(outUrl)}" target="_blank" rel="noopener noreferrer">Mở ngay</a>
-                      </div>
-                    </div>
-                  `;
-                })
-                .join("")}
-            </div>
-          </article>
-        `;
-      })
-      .join("");
   }
 
   async function init() {
     try {
       state.data = await loadData();
       updateHeaderStats();
-      renderProblemsSection();
+      renderDomainAndProblemSelects();
       renderCategoryTabs();
       renderFeatured();
       renderDirectory();
